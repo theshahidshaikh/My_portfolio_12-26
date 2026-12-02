@@ -1,0 +1,13 @@
+{
+  "name": "shahid-shaikh-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "python -m http.server 4174 --bind 127.0.0.1 --directory dist",
+    "verify": "node verify.mjs"
+  },
+  "dependencies": {
+    "@designcodeio/threeui": "1.2.0"
+  }
+}

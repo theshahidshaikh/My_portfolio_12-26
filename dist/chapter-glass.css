@@ -1,0 +1,16 @@
+/* Pale studio and polished glass from the supplied motion reference. */
+.chapter-backdrop{background:#f7f7f7!important;overflow:hidden}
+.chapter-backdrop:before{display:none}
+.chapter-glass{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none;opacity:0;perspective:1400px}
+.chapter-glass-object{position:absolute;border:2px solid #ffffffde;border-radius:999px;background:linear-gradient(125deg,#ffffff80 0%,#d9e5fb65 28%,#d8c9f03d 66%,#ffffffb0 100%);box-shadow:inset 5px 5px 5px #fff,inset -4px -5px 3px #5057839c,inset -12px -9px 18px #a2b8df45,12px 25px 30px #515b7b12;backdrop-filter:blur(3px);will-change:transform}
+.chapter-glass-object:before{content:'';position:absolute;inset:6px;border-radius:inherit;border-left:3px solid #ffffffea;border-top:1px solid #fff;box-shadow:inset -2px -2px 3px #40528d55}
+.chapter-glass-object:after{content:'';position:absolute;inset:12%;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,#fff8 46%,transparent 60%);opacity:.7}
+.glass-long{width:32vw;height:95vh;left:-14vw;top:8vh}
+.glass-round{width:40vw;height:65vh;right:-22vw;top:-25vh;background:linear-gradient(140deg,#7fc7ff9c,#bac9f696 50%,#ddd0fa88)}
+.glass-edge{width:23vw;height:110vh;right:-18vw;bottom:-65vh;background:linear-gradient(120deg,#fff9,#b3c8ee9c,#c8bbed70)}
+.personal-intro .intro-viewport:before,.personal-intro .intro-viewport:after,.intro-wall-grid,.intro-light-field{display:none!important}
+main>.journey:not(.hero),main>.eclipse,.work,.work-sticky,.eclipse-scene{background:transparent!important}
+.work-sticky:before,.work-sticky:after,.transition-wipe{display:none!important}
+.intro-profile,.personal-intro .introduction-copy{transform:none!important;will-change:auto}
+@media(max-width:700px){.glass-long{width:52vw;left:-40vw}.glass-round{width:80vw;right:-60vw}.glass-edge{width:48vw;right:-42vw}}
+@media(prefers-reduced-motion:reduce){.chapter-glass-object{will-change:auto}}

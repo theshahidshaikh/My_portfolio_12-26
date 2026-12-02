@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfcfa">
+  <meta name="description" content="Shahid Shaikh — software developer and AI/ML engineer combining creative thinking with practical AI, learning platforms, industrial tools, and thoughtful digital experiences.">
+  <title>Shahid Shaikh — From what if to it works.</title>
+  <script>
+    // Reset refreshes before chapter anchors or browser scroll restoration run.
+    if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+      history.scrollRestoration = 'manual';
+      history.replaceState(history.state, '', location.pathname + location.search + '#top');
+      scrollTo(0, 0);
+      addEventListener('pageshow', () => scrollTo({top: 0, behavior: 'instant'}), {once: true});
+    }
+  </script>
+  <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portfolio.css?v=project-dialog-1">
+  <link rel="stylesheet" href="scene.css?v=project-dialog-1">
+  <link rel="stylesheet" href="hero.css?v=bold-copy-5">
+  <link rel="stylesheet" href="intro-surface.css?v=3d-ray-6">
+  <link rel="stylesheet" href="chapter-glass.css?v=2">
+  <link rel="stylesheet" href="hero-type.css?v=4">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#work">Skip to selected work</a>
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-loading"><div class="intro-status"><span id="loadPhase">Loading content</span><span id="loadCount">00</span></div><div class="intro-track"><div class="intro-bar"></div></div></div>
+  </div>
+  <div class="scene-backdrop" aria-hidden="true"><canvas id="atmosphere"></canvas></div><div class="grain" aria-hidden="true"></div>
+  <div class="transition-wipe" id="transitionWipe" aria-hidden="true"><div class="wipe-caption mono">THERE’S A HUMAN SIDE TO EVERY BUILD.</div></div>
+  <div class="object-stage hero-background" id="objectStage" aria-hidden="true"><canvas id="sculpture"></canvas></div>
+  <div class="chapter-backdrop" id="chapterBackdrop" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span>↗</span></div>
+  <header class="header"><a class="wordmark" href="#top" aria-label="Shahid Shaikh, back to top"><span class="wordmark-first">SHAHID</span><span class="wordmark-last">SHAIKH</span></a><nav aria-label="Main navigation"><a href="#introduction">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#field-notes">Life</a><a href="#contact" class="nav-contact">Contact</a></nav><button class="menu-toggle mono" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileMenu">MENU <span>+</span></button></header>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" inert><a href="#introduction">About me <span>01</span></a><a href="#work">The work <span>02</span></a><a href="#experience">Experience <span>03</span></a><a href="#field-notes">Off the screen <span>04</span></a><a href="#contact">Let’s talk ↗</a></nav>
+  <main id="top">
+    <section class="hero hero-reference journey" id="hero" data-bg="#fcfcfa" data-fg="#202024" data-accent="#923127" aria-labelledby="heroTitle"><div class="hero-scene">
+      <div class="hero-topline"><p class="hero-bio">I am a software engineer with a background in AI and machine learning. I enjoy understanding problems, thinking creatively, and finding smarter ways to build applications, intelligent systems, and automation solutions</p></div>
+      <div class="hero-greeting" aria-hidden="true">Shahid</div>
+      <h1 id="heroTitle"><span class="hero-line line-one">What if?</span><span class="hero-line line-two">Let’s build it.</span></h1>
+      <canvas id="heroParticles" class="hero-particles" aria-hidden="true" hidden></canvas>
+      <button id="pendantSpin" class="pendant-spin" aria-label="Spin dollar pendant" title="Sweep your mouse across to spin · Tap or use arrow keys" hidden></button>
+      <div class="hero-bottom"><div class="hero-actions"><a class="round-link" href="#introduction"><span>About me</span></a><a class="hero-work-link mono" href="#work">Explore the work</a></div></div>
+    </div></section>
+    <section class="personal-intro journey" id="introduction" data-bg="#fcfcfa" data-fg="#202024" data-accent="#923127" aria-label="About Shahid Shaikh">
+      <div class="intro-stage">
+      <div class="intro-viewport">
+      <div class="introduction-grid">
+        <div class="intro-profile">
+          <div class="intro-section-heading">
+            <h2>Assalamualaikum.</h2>
+            <p>I’m Shahid, working as a <strong>Software Developer at LihaTech.</strong></p>
+          </div>
+          <div class="about-portrait-scene">
+            <div class="intro-portrait"><img id="portraitImage" src="assets/shahid-white-hoodie-cutout-v2.png" alt="Shahid Shaikh facing the camera, wearing aviator sunglasses and a relaxed white hoodie" width="1024" height="1536" loading="eager"></div>
+          </div>
+        </div>
+        <div class="introduction-copy">
+          <div class="intro-feature-track">
+            <article class="intro-feature"><h3>Ideas into useful software</h3><p>I start with the real problem, then shape it into software that feels clear and useful. At LihaTech, I build web applications, APIs, and practical tools that help people spend less time on repetitive work.</p></article>
+            <article class="intro-feature"><h3>Always up for a challenge</h3><p>I enjoy the part where the path is still unclear. Give me a messy workflow, an ambitious idea, or a stubborn technical problem, and I’ll break it down, learn what I need, and keep going until the solution works.</p></article>
+            <article class="intro-feature"><h3>AI, code, and curiosity</h3><p>My work moves between AI and machine learning, computer vision, automation, APIs, and full-stack development. I care about using the right technology where it creates genuine value, with solid engineering behind the experience.</p></article>
+            <article class="intro-feature"><h3>Built with people in mind</h3><p>Good software starts by understanding the person using it. I value clear communication, thoughtful teamwork, and the small interface and engineering details that make complicated tasks feel simple.</p></article>
+          </div>
+        </div>
+      </div>
+      </div>
+      </div>
+    </section>
+    <section class="work journey" id="work" data-bg="#fcfcfa" data-fg="#202024" data-accent="#923127" aria-label="Selected projects">
+      <div class="work-runway"><div class="work-sticky"><div class="work-track" id="workTrack"></div></div></div>
+    </section>
+    <section class="experience journey" id="experience" data-bg="#fcfcfa" data-fg="#202024" data-accent="#923127" aria-labelledby="experienceTitle">
+      <div class="section-meta mono"><span>03 / IN THE REAL WORLD</span><span>CODE IS ONLY HALF THE STORY.</span></div>
+      <div class="experience-layout"><div class="experience-heading"><h2 id="experienceTitle">Built with<br><em>people.</em></h2><p>Understanding the messy parts.<br>Then making them work.</p><div class="experience-stamp mono">FROM SPREADSHEETS<br>TO SYSTEMS <span>↗</span></div></div><div class="experience-list">
+        <article class="experience-row"><div class="mono experience-date">2026 — PRESENT / KOLHAPUR</div><h3>Software Developer</h3><span class="experience-company">LihaTech · Former Software Engineer Intern</span><p>Now working as a Software Developer after completing a Software Engineer internship from January to June 2026. Building business automation, web applications, LMS workflows, and calibration software, alongside project team coordination.</p><div class="tags"><span>React</span><span>TypeScript</span><span>FastAPI</span></div></article>
+        <article class="experience-row"><div class="mono experience-date">AUTOMATION & DATA SYSTEMS</div><h3>Less repetition.<br>More possibility.</h3><span class="experience-company">Python · PostgreSQL · Azure</span><p>Connecting spreadsheets, databases, enterprise software, and cloud storage — with validation, reporting, and error handling built into the workflow.</p><div class="tags"><span>Python</span><span>SAP GUI</span><span>OpenPyXL</span></div></article>
+        <article class="experience-row"><div class="mono experience-date">TEAM DEVELOPMENT / INDUSTRIAL SOFTWARE</div><h3>Project Lead,<br>Inspection & Calibration</h3><span class="experience-company">Full-stack product delivery</span><p>Coordinated a team building equipment registration, calibration schedules, result history, and certificate records with Django REST and React.</p><div class="tags"><span>Django REST</span><span>React</span><span>Team coordination</span></div></article>
+      </div></div>
+    </section>
+    <section class="eclipse" id="eclipse" aria-labelledby="eclipseTitle"><div class="eclipse-scene"><span class="mono eclipse-kicker">THE OTHER SIDE OF THE ORBIT</span><h2 id="eclipseTitle">Beyond<br><em>the build.</em></h2><p>Same curiosity.<br>A different perspective.</p><span class="mono eclipse-cue">KEEP SCROLLING TO THE HUMAN SIDE ↓</span></div></section>
+    <section class="field-notes journey" id="field-notes" data-bg="#eee7f7" data-fg="#202024" data-accent="#923127" aria-labelledby="notesTitle">
+      <div class="section-meta mono"><span>04 / OFF THE SCREEN</span><span>THE WORK BEHIND THE WORK.</span></div>
+      <div class="notes-heading"><h2 id="notesTitle">Not all of it<br>happens <em>in code.</em></h2><p>People. Places. Small wins.<br>A few frames from the journey.</p></div>
+      <div class="photo-controls"><span class="mono">LIFE IN FRAMES <span id="photoCount">01 / 12</span> · DRAG TO EXPLORE</span><div><button class="circle-button" id="photoPrev" aria-label="Previous photos">←</button><button class="circle-button" id="photoNext" aria-label="Next photos">→</button></div></div>
+      <div class="photo-reel" id="photoReel" tabindex="0" aria-label="Photos and videos from Shahid’s work and life" data-lenis-prevent></div>
+      <div class="notes-marquee" aria-hidden="true"><div>STAY HUMAN. <em>KEEP BUILDING.</em> STAY HUMAN. <em>KEEP BUILDING.</em></div></div>
+    </section>
+    <section class="about journey" id="about" data-bg="#eee7f7" data-fg="#202024" data-accent="#923127" aria-labelledby="aboutTitle">
+      <div class="section-meta mono"><span>05 / THE HUMAN</span><span>ALWAYS A WORK IN PROGRESS.</span></div>
+      <div class="about-layout"><div class="about-photo"><img src="assets/field-notes/team-collab.jpeg" alt="Shahid collaborating with a teammate" loading="lazy"><span class="mono">SHAHID SHAIKH / IN GOOD COMPANY</span></div><div class="about-copy"><h2 id="aboutTitle">Engineer by training.<br><em>Curious by default.</em></h2><p class="about-statement reveal-words">I like the moment an idea stops being a conversation and starts being something people can use.</p><p>From electronics and embedded systems to AI and full-stack products, I’m drawn to understanding how things work — and making them work better. Based in Kolhapur. Open to good problems, good teams, and what comes next.</p><div class="about-facts"><div><strong>8.42</strong><span class="mono">B.TECH CGPA</span></div><div><strong>AI × SW</strong><span class="mono">WHERE I BUILD</span></div><div><strong>∞</strong><span class="mono">LEFT TO LEARN</span></div></div></div></div>
+      <div class="toolbox"><span class="mono">A FEW TOOLS IN THE MIX</span><div>Python <i>✳</i> TypeScript <i>✳</i> React <i>✳</i> FastAPI <i>✳</i> PostgreSQL <i>✳</i> Django REST <i>✳</i> Azure <i>✳</i> TensorFlow <i>✳</i> OpenCV <i>✳</i> Gemini API <i>✳</i> Firebase <i>✳</i> Playwright <i>✳</i> OpenPyXL <i>✳</i> Git <i>✳</i> Embedded C</div></div>
+    </section>
+    <section class="contact journey" id="contact" data-bg="#eee7f7" data-fg="#202024" data-accent="#923127" aria-labelledby="contactTitle">
+      <div class="section-meta mono"><span>06 / YOUR NEXT WHAT IF</span><span class="availability"><i></i> OPEN TO OPPORTUNITIES</span></div>
+      <h2 id="contactTitle">LET’S MAKE<br><em>it work.</em><a href="mailto:shahidshaikhwork75@gmail.com" aria-label="Email Shahid" class="contact-arrow">↗</a></h2>
+      <div class="contact-bottom"><p>Have a messy workflow, an ambitious idea,<br>or a role where I could make a difference?</p><div class="contact-links"><a href="mailto:shahidshaikhwork75@gmail.com">shahidshaikhwork75@gmail.com <span>↗</span></a><a href="tel:+918484877820">+91 84848 77820 <span>↗</span></a><button id="copyEmail" class="mono">COPY EMAIL <span>⧉</span></button></div></div>
+      <footer><span class="mono">© 2026 SHAHID HIMMAT SHAIKH</span><div><a href="https://github.com/theshahidshaikh" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://linkedin.com/in/shahid-shaikh-connect" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="#top">Back to top ↑</a></div><span class="mono">MADE WITH CURIOSITY.</span></footer>
+    </section>
+  </main>
+  <div class="journey-progress" aria-hidden="true"><span id="journeyLabel">THE POSSIBILITY</span><div><i id="journeyProgress"></i></div><span id="journeyNumber">01 — 07</span></div>
+  <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle" aria-describedby="dialogIntro" data-lenis-prevent><div class="dialog-shell"><header class="dialog-top"><div class="dialog-top-meta mono"><i aria-hidden="true"></i><span id="dialogKicker"></span></div><button class="dialog-close" id="closeDialog" aria-label="Close project details"><span aria-hidden="true">×</span></button></header><div class="dialog-main"><div class="dialog-hero"><div class="dialog-copy"><span class="dialog-eyebrow mono">PROJECT STORY / REAL WORK</span><h2 id="dialogTitle"></h2><p class="dialog-intro" id="dialogIntro"></p></div><div class="dialog-visual" id="dialogVisual" aria-hidden="true"></div></div><section class="dialog-impact" aria-labelledby="dialogImpactLabel"><div class="dialog-impact-heading"><span class="mono" id="dialogImpactLabel">THE DIFFERENCE</span><strong id="dialogImpact"></strong></div><p id="dialogImpactText"></p><span class="dialog-impact-mark" aria-hidden="true">↗</span></section><div class="dialog-detail"><article><h3 class="mono">WHAT I BUILT</h3><p id="dialogBody"></p></article><aside class="dialog-stack"><h3 class="mono">TOOLS & FOCUS</h3><div id="dialogTags" class="tags"></div></aside></div><div id="dialogLinks" class="dialog-links"></div><footer class="dialog-footer"><p class="dialog-footnote mono">BUILT AROUND A REAL PROBLEM. DESIGNED TO BE USEFUL.</p><span class="mono">SHAHID SHAIKH / SELECTED WORK</span></footer></div></div></dialog>
+  <noscript><style>.intro{display:none}.hero,.work-runway{height:auto}.hero-scene,.work-sticky{position:relative}.work-track{flex-wrap:wrap}.journey-progress,.object-stage{display:none}</style><p class="noscript-note">Enable JavaScript for the interactive project stories and scroll animations. Contact: shahidshaikhwork75@gmail.com.</p></noscript>
+  <script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script><script type="module" src="portfolio.js?v=slow-handoff-6"></script>
+</body>
+</html>
