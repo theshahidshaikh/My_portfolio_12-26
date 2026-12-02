@@ -1,6 +1,6 @@
 /* Clear landing typography and restrained controls. */
 .header{position:fixed!important;top:0;left:0;right:0;z-index:30;background:rgba(255,255,255,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-@media(min-width:901px) and (min-height:620px){.intro-stage.is-sequenced{height:calc(160svh + var(--intro-travel))}.is-sequenced .intro-profile{padding-top:100px}.is-sequenced .intro-viewport{scroll-margin-top:82px}}
+@media(min-width:901px) and (min-height:620px){.intro-stage.is-sequenced{height:calc(280svh + var(--intro-travel))}.is-sequenced .intro-profile{padding-top:100px;transform:translate3d(var(--intro-exit-photo,0px),0,0)!important}.is-sequenced .introduction-copy{transform:translate3d(var(--intro-exit-card-x,0px),var(--intro-exit-card-y,0px),0)!important}.is-sequenced .intro-viewport{scroll-margin-top:82px}.work{margin-top:-100svh}}
 .header .wordmark{display:flex;flex-direction:column;align-items:stretch;gap:0;line-height:.92;font-size:32px;letter-spacing:.01em;font-weight:400;flex:0 0 auto;min-width:132px}
 .header .wordmark span{display:block;position:static;margin:0;color:#202024;vertical-align:baseline}
 .header .wordmark .wordmark-first{font:500 1em/.94 Georgia,serif;letter-spacing:.035em}
@@ -19,7 +19,9 @@
 .hero-reference .hero-bottom .hero-actions a:active{transform:translateY(0) scale(.98)}
 .cursor{display:none!important}
 .hero-reference #heroTitle,.hero-reference .hero-topline,.hero-reference .hero-bottom{visibility:var(--hero-copy-visibility,visible)}
-.personal-intro .introduction-grid{opacity:var(--intro-content-opacity,0);transform:translate3d(0,var(--intro-content-y,46px),0);will-change:transform,opacity;visibility:var(--intro-content-visibility,hidden)}
+.personal-intro .introduction-grid{opacity:1;transform:translate3d(0,var(--intro-content-y,46px),0);will-change:transform;visibility:var(--intro-content-visibility,hidden)}
+.personal-intro .intro-section-heading,.personal-intro .introduction-copy{opacity:var(--intro-content-opacity,0)}
+.personal-intro .intro-profile,.personal-intro .about-portrait-scene,.personal-intro .intro-portrait,.personal-intro .intro-portrait img{opacity:1;mix-blend-mode:normal}
 @media(prefers-reduced-motion:reduce){.hero-reference .hero-bottom .hero-actions a{transition:none}.personal-intro .introduction-grid{will-change:auto}}
 .journey-progress{display:none!important}
 .mobile-menu a>span{display:none}

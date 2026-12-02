@@ -33,14 +33,21 @@ export function mountIntroMotion(section, gsap, ScrollTrigger, reduce) {
         invalidateOnRefresh: true
       }
     });
+    // Keep the final card pinned while both columns leave horizontally.
+    gsap.fromTo(stage,{'--intro-exit-photo':'0px','--intro-exit-card-x':'0px','--intro-exit-card-y':'0px'}, {
+      '--intro-exit-photo':()=>`${-innerWidth*.75}px`,
+      '--intro-exit-card-x':()=>`${-innerWidth*1.1}px`,
+      '--intro-exit-card-y':()=>`${-innerHeight*.3}px`,
+      ease:'none',scrollTrigger:{trigger:stage,start:()=>`top+=${distance()+innerHeight*.8} top`,end:()=>`+=${innerHeight}`,scrub:true,invalidateOnRefresh:true}
+    });
     return () => stage.classList.remove('is-sequenced');
   });
 
   media.add({desktop:'(min-width:901px)',small:'(max-width:900px)'}, context=>{
     const small = context.conditions.small;
     gsap.fromTo(section.querySelector('.about-portrait-scene'),
-      {x:small?0:-65,y:small?25:35,scale:.96},
-      {x:0,y:0,scale:1,ease:'power2.out',scrollTrigger:{trigger:section,start:'top 90%',end:'top 12%',scrub:true,invalidateOnRefresh:true}});
+      {x:small?-80:-innerWidth*.65,y:small?60:30,scale:.98},
+      {x:0,y:0,scale:1,ease:'power2.out',scrollTrigger:{trigger:section,start:'top -15%',end:'top -55%',scrub:true,invalidateOnRefresh:true}});
 
     gsap.fromTo(field,{yPercent:-5,scale:1.04},{yPercent:7,scale:1.08,ease:'none',scrollTrigger:{trigger:section,start:'top bottom',end:'bottom top',scrub:1.2,invalidateOnRefresh:true}});
   });

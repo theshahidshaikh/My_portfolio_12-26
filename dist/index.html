@@ -23,8 +23,9 @@
   <link rel="stylesheet" href="scene.css?v=project-dialog-1">
   <link rel="stylesheet" href="hero.css?v=bold-copy-5">
   <link rel="stylesheet" href="intro-surface.css?v=3d-ray-6">
-  <link rel="stylesheet" href="chapter-glass.css?v=2">
-  <link rel="stylesheet" href="hero-type.css?v=4">
+  <link rel="stylesheet" href="chapter-glass.css?v=4">
+  <link rel="stylesheet" href="hero-type.css?v=6">
+  <link rel="stylesheet" href="work-design.css?v=1">
   <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head>
 <body>
@@ -55,7 +56,7 @@
         <div class="intro-profile">
           <div class="intro-section-heading">
             <h2>Assalamualaikum.</h2>
-            <p>I’m Shahid, working as a <strong>Software Developer at LihaTech.</strong></p>
+            <p>I’m Shahid, working as a <strong>Software Engineer at LihaTech.</strong></p>
           </div>
           <div class="about-portrait-scene">
             <div class="intro-portrait"><img id="portraitImage" src="assets/shahid-white-hoodie-cutout-v2.png" alt="Shahid Shaikh facing the camera, wearing aviator sunglasses and a relaxed white hoodie" width="1024" height="1536" loading="eager"></div>
@@ -63,10 +64,9 @@
         </div>
         <div class="introduction-copy">
           <div class="intro-feature-track">
-            <article class="intro-feature"><h3>Ideas into useful software</h3><p>I start with the real problem, then shape it into software that feels clear and useful. At LihaTech, I build web applications, APIs, and practical tools that help people spend less time on repetitive work.</p></article>
-            <article class="intro-feature"><h3>Always up for a challenge</h3><p>I enjoy the part where the path is still unclear. Give me a messy workflow, an ambitious idea, or a stubborn technical problem, and I’ll break it down, learn what I need, and keep going until the solution works.</p></article>
-            <article class="intro-feature"><h3>AI, code, and curiosity</h3><p>My work moves between AI and machine learning, computer vision, automation, APIs, and full-stack development. I care about using the right technology where it creates genuine value, with solid engineering behind the experience.</p></article>
-            <article class="intro-feature"><h3>Built with people in mind</h3><p>Good software starts by understanding the person using it. I value clear communication, thoughtful teamwork, and the small interface and engineering details that make complicated tasks feel simple.</p></article>
+            <article class="intro-feature"><div class="journey-card"><span class="journey-card-label">THE FOUNDATION</span><h3>A goal worth working for.</h3><p>I always wanted to become a software engineer. After Class 10, I joined the Electronics and Telecommunication branch at a government diploma college. I studied hard and scored 90%, working towards admission to an AI and Machine Learning degree. That effort took me to BVCOEK.</p></div></article>
+            <article class="intro-feature"><div class="journey-card"><span class="journey-card-label">LEARNING BY BUILDING</span><h3>From practice to real experience.</h3><p>During my degree, I built projects, explored different technologies, and completed two remote internships. I learned Python and the fundamentals of AI: preparing data, training models, and evaluating results. In my final semester, I joined LihaTech as a software engineer.</p></div></article>
+            <article class="intro-feature"><div class="journey-card"><span class="journey-card-label">WHERE I AM NOW</span><h3>Building with a team.</h3><p>Today, I continue working as a software engineer at LihaTech, developing automation systems, business applications, and internal software. Working with a team has taught me how to collaborate, solve practical problems, and deepen my skills in Python, automation, and AI integration.</p></div></article>
           </div>
         </div>
       </div>
@@ -74,7 +74,7 @@
       </div>
     </section>
     <section class="work journey" id="work" data-bg="#fcfcfa" data-fg="#202024" data-accent="#923127" aria-label="Selected projects">
-      <div class="work-runway"><div class="work-sticky"><div class="work-track" id="workTrack"></div></div></div>
+      <div class="work-runway"><div class="work-sticky"><div class="work-title" id="workHeading"><h2>Selected work.</h2><p>Applications, automation, and systems built around real problems.</p></div><div class="work-track" id="workTrack"></div></div></div>
     </section>
     <section class="experience journey" id="experience" data-bg="#fcfcfa" data-fg="#202024" data-accent="#923127" aria-labelledby="experienceTitle">
       <div class="section-meta mono"><span>03 / IN THE REAL WORLD</span><span>CODE IS ONLY HALF THE STORY.</span></div>
@@ -105,8 +105,8 @@
     </section>
   </main>
   <div class="journey-progress" aria-hidden="true"><span id="journeyLabel">THE POSSIBILITY</span><div><i id="journeyProgress"></i></div><span id="journeyNumber">01 — 07</span></div>
-  <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle" aria-describedby="dialogIntro" data-lenis-prevent><div class="dialog-shell"><header class="dialog-top"><div class="dialog-top-meta mono"><i aria-hidden="true"></i><span id="dialogKicker"></span></div><button class="dialog-close" id="closeDialog" aria-label="Close project details"><span aria-hidden="true">×</span></button></header><div class="dialog-main"><div class="dialog-hero"><div class="dialog-copy"><span class="dialog-eyebrow mono">PROJECT STORY / REAL WORK</span><h2 id="dialogTitle"></h2><p class="dialog-intro" id="dialogIntro"></p></div><div class="dialog-visual" id="dialogVisual" aria-hidden="true"></div></div><section class="dialog-impact" aria-labelledby="dialogImpactLabel"><div class="dialog-impact-heading"><span class="mono" id="dialogImpactLabel">THE DIFFERENCE</span><strong id="dialogImpact"></strong></div><p id="dialogImpactText"></p><span class="dialog-impact-mark" aria-hidden="true">↗</span></section><div class="dialog-detail"><article><h3 class="mono">WHAT I BUILT</h3><p id="dialogBody"></p></article><aside class="dialog-stack"><h3 class="mono">TOOLS & FOCUS</h3><div id="dialogTags" class="tags"></div></aside></div><div id="dialogLinks" class="dialog-links"></div><footer class="dialog-footer"><p class="dialog-footnote mono">BUILT AROUND A REAL PROBLEM. DESIGNED TO BE USEFUL.</p><span class="mono">SHAHID SHAIKH / SELECTED WORK</span></footer></div></div></dialog>
+  <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle" aria-describedby="dialogIntro" data-lenis-prevent><div class="dialog-shell"><header class="dialog-top"><button class="dialog-close" id="closeDialog" aria-label="Close project details">Close</button></header><div class="dialog-main"><div class="dialog-hero"><div class="dialog-copy"><h2 id="dialogTitle"></h2><p class="dialog-intro" id="dialogIntro"></p></div><div class="dialog-visual" id="dialogVisual"></div></div><section class="dialog-impact" aria-label="Project outcome"><strong id="dialogImpact"></strong><p id="dialogImpactText"></p></section><div class="dialog-detail"><article><h3>How it works</h3><p id="dialogBody"></p></article><aside class="dialog-stack"><h3>Built with</h3><div id="dialogTags" class="tags"></div></aside></div><div id="dialogLinks" class="dialog-links"></div></div></div></dialog>
   <noscript><style>.intro{display:none}.hero,.work-runway{height:auto}.hero-scene,.work-sticky{position:relative}.work-track{flex-wrap:wrap}.journey-progress,.object-stage{display:none}</style><p class="noscript-note">Enable JavaScript for the interactive project stories and scroll animations. Contact: shahidshaikhwork75@gmail.com.</p></noscript>
-  <script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script><script type="module" src="portfolio.js?v=slow-handoff-6"></script>
+  <script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script><script type="module" src="portfolio.js?v=project-covers-11"></script>
 </body>
 </html>

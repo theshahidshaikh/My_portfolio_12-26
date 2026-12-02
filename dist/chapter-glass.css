@@ -5,12 +5,36 @@
 .chapter-glass-object{position:absolute;border:2px solid #ffffffde;border-radius:999px;background:linear-gradient(125deg,#ffffff80 0%,#d9e5fb65 28%,#d8c9f03d 66%,#ffffffb0 100%);box-shadow:inset 5px 5px 5px #fff,inset -4px -5px 3px #5057839c,inset -12px -9px 18px #a2b8df45,12px 25px 30px #515b7b12;backdrop-filter:blur(3px);will-change:transform}
 .chapter-glass-object:before{content:'';position:absolute;inset:6px;border-radius:inherit;border-left:3px solid #ffffffea;border-top:1px solid #fff;box-shadow:inset -2px -2px 3px #40528d55}
 .chapter-glass-object:after{content:'';position:absolute;inset:12%;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,#fff8 46%,transparent 60%);opacity:.7}
-.glass-long{width:32vw;height:95vh;left:-14vw;top:8vh}
+.glass-long{width:32vw;height:95vh;left:-6vw;top:8vh}
 .glass-round{width:40vw;height:65vh;right:-22vw;top:-25vh;background:linear-gradient(140deg,#7fc7ff9c,#bac9f696 50%,#ddd0fa88)}
 .glass-edge{width:23vw;height:110vh;right:-18vw;bottom:-65vh;background:linear-gradient(120deg,#fff9,#b3c8ee9c,#c8bbed70)}
+.glass-middle{width:52vw;height:24vh;left:43%;top:42%;background:linear-gradient(120deg,#f8fbff88,#c8dafa70,#e4d7f270,#ffffffc0)}
+.glass-orbit{width:28vw;height:50vh;left:22%;top:75%;background:linear-gradient(145deg,#ffffffa0,#c6d7f46b,#d8cdf46b)}
+.chapter-glass-object{animation:glass-breathe 12.86s ease-in-out infinite alternate;transform-origin:center}
+.chapter-glass-object:nth-child(even){animation-delay:-4s;animation-duration:15.71s}
+@keyframes glass-breathe{from{scale:1;filter:brightness(1)}to{scale:1.025;filter:brightness(1.035)}}
+.personal-intro .intro-section-heading h2{font-family:Manrope,Arial,sans-serif;font-weight:800;font-size:clamp(32px,3vw,52px);letter-spacing:-.06em;line-height:1.1}
+.intro-section-heading>p,.intro-section-heading>p strong{font-weight:700}
+.journey-card{position:relative;padding:clamp(32px,3.4vw,52px);min-height:410px;border-radius:24px;border:1px solid #ffffffde;background:linear-gradient(135deg,#ffffffa8,#f4f7ff66);backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);box-shadow:inset 0 1px 0 #fff,0 20px 55px #34466c12;overflow:hidden}
+.journey-card:before{content:'';position:absolute;inset:6px;border:1px solid #ffffff75;border-radius:19px;pointer-events:none}
+.journey-card-label{display:block;font:700 12px/1.5 Manrope,Arial,sans-serif;letter-spacing:.12em;color:#58657a;margin-bottom:20px}
+.personal-intro .journey-card h3{font:800 clamp(27px,2.7vw,43px)/1.1 Manrope,Arial,sans-serif;letter-spacing:-.045em;margin-bottom:22px}
+.personal-intro .journey-card p{font:500 clamp(17px,1.3vw,21px)/1.65 Manrope,Arial,sans-serif;color:#505967;max-width:43ch}
+.is-sequenced .intro-feature{padding-block:110px 50px}
+@media(max-width:900px){.journey-card{text-align:left}.personal-intro .intro-section-heading h2{font-size:clamp(28px,6vw,44px)}.glass-middle{left:30%;width:85vw}.glass-orbit{width:50vw;left:5%}}
+@media(prefers-reduced-motion:reduce){.chapter-glass-object{animation:none}}
+@media(min-width:901px) and (max-height:760px){.journey-card{padding:24px}.journey-card-label{margin-bottom:12px}.personal-intro .journey-card h3{font-size:28px;margin-bottom:14px}.personal-intro .journey-card p{font-size:16px;line-height:1.5}.is-sequenced .intro-feature{padding-block:90px 30px}}
 .personal-intro .intro-viewport:before,.personal-intro .intro-viewport:after,.intro-wall-grid,.intro-light-field{display:none!important}
 main>.journey:not(.hero),main>.eclipse,.work,.work-sticky,.eclipse-scene{background:transparent!important}
 .work-sticky:before,.work-sticky:after,.transition-wipe{display:none!important}
 .intro-profile,.personal-intro .introduction-copy{transform:none!important;will-change:auto}
+.personal-intro .intro-portrait{transform:translateX(-28px)}
+.personal-intro .intro-portrait img{mask-image:none;-webkit-mask-image:none;filter:drop-shadow(8px 8px 18px #26302f12)}
+.personal-intro .intro-portrait:after{content:'';position:absolute;left:3%;right:3%;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#56647570 18%,#56647570 82%,transparent);z-index:3}
+.personal-intro .about-portrait-scene:after{display:none}
+.intro-feature:first-child .journey-card{transform:translateY(36px)}
+@media(min-width:901px){.personal-intro .introduction-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,4vw,70px);max-width:1460px}}
+@media(max-width:900px){.journey-card{min-height:0}.personal-intro .intro-portrait{transform:translateX(-12px)}.intro-feature:first-child .journey-card{transform:none;margin-top:20px}}
+@media(min-width:901px) and (max-height:760px){.journey-card{min-height:0}.intro-feature:first-child .journey-card{transform:translateY(18px)}}
 @media(max-width:700px){.glass-long{width:52vw;left:-40vw}.glass-round{width:80vw;right:-60vw}.glass-edge{width:48vw;right:-42vw}}
 @media(prefers-reduced-motion:reduce){.chapter-glass-object{will-change:auto}}

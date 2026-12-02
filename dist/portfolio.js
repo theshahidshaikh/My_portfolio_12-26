@@ -1,7 +1,7 @@
 import { projects } from './projects.js';
-import { mountChapterGlass } from './chapter-glass.js?v=slow-entry-2';
+import { mountChapterGlass } from './chapter-glass.js?v=calmer-4';
 import { mountAtmosphere } from './atmosphere.js';
-import { mountIntroMotion } from './intro-motion.js?v=slow-entry-7';
+import { mountIntroMotion } from './intro-motion.js?v=side-exit-8';
 import { heroFrame, introFrame } from './orbital-motion.js?v=glass-orbit-1';
 
 const $ = (selector) => document.querySelector(selector);
@@ -30,16 +30,16 @@ const mockup = (p) => {
 };
 
 const projectMedia = {
-  sap: `<img class="project-media project-media--contain" src="assets/projects/sap-automation-visual-v3.png" alt="" loading="lazy" decoding="async"><span class="project-proof mono">BASED ON THE REAL SAP AUTOMATION</span>`,
-  excel: `<img class="project-media project-media--contain" src="assets/projects/template-automation-visual-v4.png" alt="" loading="lazy" decoding="async"><span class="project-proof mono">POSTGRESQL → DATABRICKS → ATR EXCEL</span>`,
+  sap: `<img class="project-media project-media--contain" src="assets/projects/sap-studio-cover-v1.png" alt="Illustrative SAP automation cover based on the project recording, with SAP Post Document and an Excel transaction sheet using sample data." loading="lazy" decoding="async">`,
+  excel: `<img class="project-media project-media--contain" src="assets/projects/excel-studio-cover-v1.png" alt="Illustrative Excel automation cover showing a sample assessment workbook alongside PostgreSQL records and an Azure Databricks notebook." loading="lazy" decoding="async">`,
   liha: `<img class="project-media project-media--contain" src="assets/projects/lihatech-homepage.png" alt="" loading="lazy" decoding="async"><span class="project-proof mono">LIVE LIHATECH WEBSITE CAPTURE</span>`,
   inspection: `<img class="project-media project-media--contain" src="assets/projects/inspection-hub.png" alt="" loading="lazy" decoding="async"><span class="project-proof mono">ACTUAL CALIBRATION DASHBOARD</span>`,
   gst: `<img class="project-media project-media--contain" src="assets/projects/gst-invoice.png" alt="" loading="lazy" decoding="async"><span class="project-proof mono">ACTUAL GST MANAGEMENT SYSTEM</span>`,
   parts: `<img class="project-media project-media--contain" src="assets/projects/parts-monitoring-visual.png" alt="" loading="lazy" decoding="async"><span class="project-proof mono">BASED ON THE REAL PARTS WORKFLOW</span>`
 };
-const projectVisual = project => projectMedia[project.id] || mockup(project);
+const projectVisual = project => (projectMedia[project.id] || mockup(project)).replace(/<span class="project-proof mono">[\s\S]*?<\/span>/g,'');
 
-$('#workTrack').innerHTML = projects.map((p,i) => `<article class="project-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Read about ${p.title}" data-project="${p.id}" style="--card-bg:${p.color}"><div class="project-visual${projectMedia[p.id]?' project-visual--media':''}" aria-hidden="true">${projectVisual(p)}</div><div class="project-caption"><div><span class="project-label mono">${String(i+1).padStart(2,'0')} / ${p.label}</span><h3>${p.title}</h3><p>${p.short}</p></div><span class="project-open" aria-hidden="true">↗</span></div></article>`).join('');
+$('#workTrack').innerHTML = projects.map(p => `<article class="project-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Read about ${p.title}" data-project="${p.id}" style="--card-bg:${p.color}"><div class="project-visual${projectMedia[p.id]?' project-visual--media':''}" aria-hidden="true">${projectVisual(p)}<span class="project-view">View project</span></div><div class="project-caption"><div><h3>${p.title}</h3><p>${p.short}</p></div></div></article>`).join('');
 
 // Add another [filename, accessible description, caption] here to extend the ribbon.
 const photos = [
@@ -199,6 +199,7 @@ Promise.all([document.fonts.ready,document.readyState==='complete'?Promise.resol
 }));
 
 if (gsap && ScrollTrigger && !reduce) {
+  gsap.fromTo('#workHeading',{y:26,opacity:0},{y:0,opacity:1,ease:'none',scrollTrigger:{trigger:'#work',start:'top 80%',end:'top 20%',scrub:true,invalidateOnRefresh:true}});
   gsap.matchMedia().add({desktop:'(min-width:701px)',small:'(max-width:700px)'},context=>{
     const small=context.conditions.small;
     gsap.fromTo('.eclipse h2,.eclipse p',{opacity:1,y:0},{opacity:0,y:-70,ease:'none',scrollTrigger:{trigger:'#eclipse',start:'top top',end:()=>`+=${eclipseTravel*.45}`,scrub:.5,invalidateOnRefresh:true}});
@@ -222,11 +223,12 @@ function openProject(id) {
   lastFocus=document.activeElement;
   dialog.style.setProperty('--dialog-accent',p.color);
   $('#dialogVisual').innerHTML=projectVisual(p);
-  $('#dialogKicker').textContent=p.kicker;$('#dialogTitle').textContent=p.title;
-  $('#dialogIntro').textContent=p.intro;$('#dialogImpact').textContent=p.impactValue;
+  $('#dialogTitle').textContent=p.title;
+  $('#dialogIntro').textContent=p.intro;$('#dialogImpact').textContent=p.impactValue.replaceAll('→','to');
   $('#dialogImpactText').textContent=p.impactText;$('#dialogBody').textContent=p.body;
   $('#dialogTags').replaceChildren(...p.tags.map(tag=>{const span=document.createElement('span');span.textContent=tag;return span;}));
-  $('#dialogLinks').replaceChildren(...(p.links?.length?p.links.map(link=>{const a=document.createElement('a');a.href=link.url;a.textContent=link.label;a.target='_blank';a.rel='noopener noreferrer';return a;}):[Object.assign(document.createElement('span'),{textContent:'INTERNAL BUILD / NO PUBLIC DEMO'})]));
+  $('#dialogLinks').replaceChildren(...(p.links||[]).map(link=>{const a=document.createElement('a');a.href=link.url;a.textContent=link.label.replace(/[↗→↑]/g,'').trim();a.target='_blank';a.rel='noopener noreferrer';return a;}));
+  $('.dialog-shell').scrollTop=0;
   dialog.showModal();document.body.classList.add('modal-open');lenis?.stop();$('#closeDialog').focus();
 }
 $$('.project-card').forEach(card=>{card.addEventListener('click',()=>openProject(card.dataset.project));card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openProject(card.dataset.project);}});});
