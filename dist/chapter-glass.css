@@ -15,8 +15,10 @@
 @keyframes glass-breathe{from{scale:1;filter:brightness(1)}to{scale:1.025;filter:brightness(1.035)}}
 .personal-intro .intro-section-heading h2{font-family:Manrope,Arial,sans-serif;font-weight:800;font-size:clamp(32px,3vw,52px);letter-spacing:-.06em;line-height:1.1}
 .intro-section-heading>p,.intro-section-heading>p strong{font-weight:700}
-.journey-card{position:relative;padding:clamp(32px,3.4vw,52px);min-height:410px;border-radius:24px;border:1px solid #ffffffde;background:linear-gradient(135deg,#ffffffa8,#f4f7ff66);backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);box-shadow:inset 0 1px 0 #fff,0 20px 55px #34466c12;overflow:hidden}
-.journey-card:before{content:'';position:absolute;inset:6px;border:1px solid #ffffff75;border-radius:19px;pointer-events:none}
+.journey-card{position:relative;padding:clamp(32px,3.4vw,52px);min-height:410px;border-radius:24px;border:1px solid #ffffffb8;background:linear-gradient(135deg,#ffffff73 0%,#ffffff26 48%,#e6f0ff47 100%);backdrop-filter:blur(28px) saturate(1.5);-webkit-backdrop-filter:blur(28px) saturate(1.5);box-shadow:inset 0 2px 2px #ffffffed,inset 0 -1px 2px #5f739326,0 18px 48px #34466c1f,0 3px 8px #34466c0a;overflow:hidden;isolation:isolate}
+.journey-card:before{content:'';position:absolute;inset:1px;border:1px solid #ffffff80;border-radius:22px;box-shadow:inset 1px 1px 3px #ffffffbf,inset -1px -1px 3px #8194b02e;pointer-events:none}
+.journey-card:after{content:'';position:absolute;inset:0;z-index:0;border-radius:inherit;background:linear-gradient(118deg,#ffffff4d 0%,#ffffff0a 22%,transparent 40%,#ffffff40 48%,transparent 58%),radial-gradient(ellipse at 95% 100%,#cde2fa26,transparent 60%);pointer-events:none}
+.journey-card>*{position:relative;z-index:1}
 .journey-card-label{display:block;font:700 12px/1.5 Manrope,Arial,sans-serif;letter-spacing:.12em;color:#58657a;margin-bottom:20px}
 .personal-intro .journey-card h3{font:800 clamp(27px,2.7vw,43px)/1.1 Manrope,Arial,sans-serif;letter-spacing:-.045em;margin-bottom:22px}
 .personal-intro .journey-card p{font:500 clamp(17px,1.3vw,21px)/1.65 Manrope,Arial,sans-serif;color:#505967;max-width:43ch}

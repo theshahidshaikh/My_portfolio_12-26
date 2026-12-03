@@ -1,0 +1,5 @@
+Brand logos from Devicon: https://github.com/devicons/devicon/tree/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons
+Original colours and proportions retained. Brand marks belong to their respective owners.
+Gemini colour logo from Lobe Icons: https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/gemini-color.svg
+Lobe Icons license is included in LOBE-ICONS-LICENSE.txt. The Gemini logo identifies Gemini API integration within the Generative AI skill.
+ChatGPT/OpenAI and Codex logos from https://github.com/lobehub/lobe-icons/tree/master/packages/static-svg/icons (openai.svg and codex.svg), covered by LOBE-ICONS-LICENSE.txt. Gemini is retained as an unused asset; the skill section now features ChatGPT and Codex.

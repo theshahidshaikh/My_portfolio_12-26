@@ -23,9 +23,13 @@
   <link rel="stylesheet" href="scene.css?v=project-dialog-1">
   <link rel="stylesheet" href="hero.css?v=bold-copy-5">
   <link rel="stylesheet" href="intro-surface.css?v=3d-ray-6">
-  <link rel="stylesheet" href="chapter-glass.css?v=4">
-  <link rel="stylesheet" href="hero-type.css?v=6">
-  <link rel="stylesheet" href="work-design.css?v=1">
+  <link rel="stylesheet" href="chapter-glass.css?v=liquid-cards-5">
+  <link rel="stylesheet" href="hero-type.css?v=name-glow-7">
+  <link rel="stylesheet" href="work-design.css?v=title-glow-9">
+  <link rel="stylesheet" href="experience.css?v=bold-cards-6">
+  <link rel="stylesheet" href="skills.css?v=slow-breathe-5">
+  <link rel="stylesheet" href="life-transition.css?v=clear-header-9">
+  <link rel="stylesheet" href="life-gallery.css?v=two-rows-6">
   <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head>
 <body>
@@ -74,39 +78,86 @@
       </div>
     </section>
     <section class="work journey" id="work" data-bg="#fcfcfa" data-fg="#202024" data-accent="#923127" aria-label="Selected projects">
-      <div class="work-runway"><div class="work-sticky"><div class="work-title" id="workHeading"><h2>Selected work.</h2><p>Applications, automation, and systems built around real problems.</p></div><div class="work-track" id="workTrack"></div></div></div>
+      <div class="work-runway"><div class="work-sticky"><div class="work-title" id="workHeading"><h2><span>My Work.</span></h2><p>Internal systems, automation, and business applications that simplify work.</p></div><div class="work-track" id="workTrack"></div></div></div>
     </section>
     <section class="experience journey" id="experience" data-bg="#fcfcfa" data-fg="#202024" data-accent="#923127" aria-labelledby="experienceTitle">
-      <div class="section-meta mono"><span>03 / IN THE REAL WORLD</span><span>CODE IS ONLY HALF THE STORY.</span></div>
-      <div class="experience-layout"><div class="experience-heading"><h2 id="experienceTitle">Built with<br><em>people.</em></h2><p>Understanding the messy parts.<br>Then making them work.</p><div class="experience-stamp mono">FROM SPREADSHEETS<br>TO SYSTEMS <span>↗</span></div></div><div class="experience-list">
-        <article class="experience-row"><div class="mono experience-date">2026 — PRESENT / KOLHAPUR</div><h3>Software Developer</h3><span class="experience-company">LihaTech · Former Software Engineer Intern</span><p>Now working as a Software Developer after completing a Software Engineer internship from January to June 2026. Building business automation, web applications, LMS workflows, and calibration software, alongside project team coordination.</p><div class="tags"><span>React</span><span>TypeScript</span><span>FastAPI</span></div></article>
-        <article class="experience-row"><div class="mono experience-date">AUTOMATION & DATA SYSTEMS</div><h3>Less repetition.<br>More possibility.</h3><span class="experience-company">Python · PostgreSQL · Azure</span><p>Connecting spreadsheets, databases, enterprise software, and cloud storage — with validation, reporting, and error handling built into the workflow.</p><div class="tags"><span>Python</span><span>SAP GUI</span><span>OpenPyXL</span></div></article>
-        <article class="experience-row"><div class="mono experience-date">TEAM DEVELOPMENT / INDUSTRIAL SOFTWARE</div><h3>Project Lead,<br>Inspection & Calibration</h3><span class="experience-company">Full-stack product delivery</span><p>Coordinated a team building equipment registration, calibration schedules, result history, and certificate records with Django REST and React.</p><div class="tags"><span>Django REST</span><span>React</span><span>Team coordination</span></div></article>
-      </div></div>
+      <div class="experience-sticky">
+        <div class="career-heading"><h2 id="experienceTitle"><span>Experience.</span></h2><p>It’s not just about what you’ve learned. It’s about what you’ve experienced and what you’ve built.</p></div>
+        <div class="career-stack" aria-label="Company experience">
+          <article class="career-card" style="--career-tint:#d5fa55;--career-accent:#111;--career-ink:#111;--career-copy:#29331b;--career-line:#1113">
+            <div class="career-company"><h3>Next24tech</h3><span>AI-ML Development Intern</span><p class="career-period">June–July 2024 · Two months</p></div>
+            <div class="career-content"><p class="career-lead">The start of my professional journey.</p><p>An AI and machine learning development internship during my degree. The program focused on learning new skills and applying technical concepts through hands-on practice.</p><p class="career-note">Building a foundation beyond the classroom.</p></div>
+            <div class="career-documents"><button type="button" data-career-document="next24tech-certificate">Certificate</button><button type="button" data-career-document="next24tech-offer">Offer letter</button></div>
+          </article>
+          <article class="career-card" style="--career-tint:#202220;--career-accent:#fff;--career-ink:#fff;--career-copy:#e0e4de;--career-line:#ffffff4d">
+            <div class="career-company"><h3>VaultofCodes</h3><span>Python Programming Intern</span><p class="career-period">From July 2025 · Two-month program</p></div>
+            <div class="career-content"><p class="career-lead">More practice. A broader perspective.</p><p>A Python programming training and internship program built around practical projects. I strengthened my programming foundation through hands-on work, project submissions, and continued learning.</p><p class="career-note">Connecting technical concepts with practical work.</p></div>
+            <div class="career-documents"><button type="button" data-career-document="vaultofcodes-certificate">Certificate</button><button type="button" data-career-document="vaultofcodes-offer">Offer letter</button></div>
+          </article>
+          <article class="career-card" style="--career-tint:#c7deeb;--career-accent:#111;--career-ink:#111;--career-copy:#253741;--career-line:#1113">
+            <div class="career-company"><h3>LihaTech</h3><span>Software Engineer · Current</span><p class="career-period">Software engineering internship: January–June 2026</p></div>
+            <div class="career-content"><p class="career-lead">Software built around real work.</p><p>I joined LihaTech in my final semester and continue working here as a software engineer. I develop automation systems, business applications, and internal software while growing my skills in Python, AI integration, and collaborative delivery.</p><p class="career-note">Automation, applications, and teamwork.</p></div>
+            <div class="career-documents"><button type="button" data-career-document="lihatech-certificate">Certificate</button><button type="button" data-career-document="lihatech-internship-offer">Internship offer letter</button><button type="button" disabled>Job offer letter <span>Coming soon</span></button></div>
+          </article>
+        </div>
+      </div>
     </section>
-    <section class="eclipse" id="eclipse" aria-labelledby="eclipseTitle"><div class="eclipse-scene"><span class="mono eclipse-kicker">THE OTHER SIDE OF THE ORBIT</span><h2 id="eclipseTitle">Beyond<br><em>the build.</em></h2><p>Same curiosity.<br>A different perspective.</p><span class="mono eclipse-cue">KEEP SCROLLING TO THE HUMAN SIDE ↓</span></div></section>
-    <section class="field-notes journey" id="field-notes" data-bg="#eee7f7" data-fg="#202024" data-accent="#923127" aria-labelledby="notesTitle">
-      <div class="section-meta mono"><span>04 / OFF THE SCREEN</span><span>THE WORK BEHIND THE WORK.</span></div>
-      <div class="notes-heading"><h2 id="notesTitle">Not all of it<br>happens <em>in code.</em></h2><p>People. Places. Small wins.<br>A few frames from the journey.</p></div>
-      <div class="photo-controls"><span class="mono">LIFE IN FRAMES <span id="photoCount">01 / 12</span> · DRAG TO EXPLORE</span><div><button class="circle-button" id="photoPrev" aria-label="Previous photos">←</button><button class="circle-button" id="photoNext" aria-label="Next photos">→</button></div></div>
-      <div class="photo-reel" id="photoReel" tabindex="0" aria-label="Photos and videos from Shahid’s work and life" data-lenis-prevent></div>
-      <div class="notes-marquee" aria-hidden="true"><div>STAY HUMAN. <em>KEEP BUILDING.</em> STAY HUMAN. <em>KEEP BUILDING.</em></div></div>
+    <section class="skills journey" id="skills" data-bg="#fcfcfa" data-fg="#202024" data-accent="#923127" aria-labelledby="skillsTitle">
+      <div class="skills-inner">
+        <header class="skills-heading"><h2 id="skillsTitle"><span>Skills.</span></h2><p>The tools I use and the strengths I bring to a team.</p></header>
+        <div class="skills-panels">
+        <div class="skill-group">
+          <div class="skill-group-copy"><h3>Core skills</h3><p>Python automation, SQL, REST APIs, and machine learning.</p></div>
+          <div class="skill-grid skill-grid--core">
+            <figure class="skill-tile"><img src="assets/skills/python.svg" width="64" height="64" alt="" loading="lazy"><figcaption>Python<span>Automation</span></figcaption></figure>
+            <figure class="skill-tile"><img src="assets/skills/postgresql.svg" width="64" height="64" alt="" loading="lazy"><figcaption>PostgreSQL<span>SQL &amp; databases</span></figcaption></figure>
+            <figure class="skill-tile"><img src="assets/skills/fastapi.svg" width="64" height="64" alt="" loading="lazy"><figcaption>FastAPI<span>REST APIs</span></figcaption></figure>
+            <figure class="skill-tile"><img src="assets/skills/git.svg" width="64" height="64" alt="" loading="lazy"><figcaption>Git<span>Version control</span></figcaption></figure>
+            <figure class="skill-tile"><img src="assets/skills/opencv.svg" width="64" height="64" alt="" loading="lazy"><figcaption>OpenCV<span>Computer vision</span></figcaption></figure>
+            <figure class="skill-tile"><img src="assets/skills/tensorflow.svg" width="64" height="64" alt="" loading="lazy"><figcaption>TensorFlow<span>Machine learning</span></figcaption></figure>
+            <figure class="skill-tile"><img src="assets/skills/supabase.svg" width="64" height="64" alt="" loading="lazy"><figcaption>Supabase<span>Database &amp; authentication</span></figcaption></figure>
+            <figure class="skill-tile"><img src="assets/skills/ai-ml.svg" width="64" height="64" alt="" loading="lazy"><figcaption>AI/ML<span>Model training &amp; evaluation</span></figcaption></figure>
+            <figure class="skill-tile"><img src="assets/skills/azure.svg" width="64" height="64" alt="" loading="lazy"><figcaption>Azure<span>Cloud &amp; storage</span></figcaption></figure>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-copy"><h3>Automation &amp; AI tools</h3><p>Browser and Excel automation, AI integration, and OCR workflows.</p></div>
+          <div class="skill-grid skill-grid--four">
+            <figure class="skill-tile skill-tile--libraries"><img src="assets/skills/playwright.svg" width="64" height="64" alt="" loading="lazy"><figcaption>Browser automation<span>Playwright</span></figcaption></figure>
+            <figure class="skill-tile skill-tile--libraries"><img src="assets/skills/python.svg" width="64" height="64" alt="" loading="lazy"><figcaption>Excel automation<span>OpenPyXL · xlwings</span></figcaption></figure>
+            <figure class="skill-tile"><img src="assets/skills/openai.svg" width="64" height="64" alt="" loading="lazy"><figcaption>ChatGPT<span>Research &amp; problem solving</span></figcaption></figure>
+            <figure class="skill-tile"><img src="assets/skills/codex.svg" width="64" height="64" alt="" loading="lazy"><figcaption>Codex<span>AI-assisted development</span></figcaption></figure>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-copy"><h3>How I work</h3><p>People skills that help turn individual effort into shared progress.</p></div>
+          <div class="skill-grid">
+            <article class="skill-tile soft-skill"><h4>Leadership</h4></article>
+            <article class="skill-tile soft-skill"><h4>Collaboration</h4></article>
+            <article class="skill-tile soft-skill"><h4>Communication</h4></article>
+            <article class="skill-tile soft-skill"><h4>Punctuality</h4></article>
+            <article class="skill-tile soft-skill"><h4>Problem solving</h4></article>
+            <article class="skill-tile soft-skill"><h4>Ownership</h4></article>
+          </div>
+        </div>
+        </div>
+      </div>
     </section>
-    <section class="about journey" id="about" data-bg="#eee7f7" data-fg="#202024" data-accent="#923127" aria-labelledby="aboutTitle">
-      <div class="section-meta mono"><span>05 / THE HUMAN</span><span>ALWAYS A WORK IN PROGRESS.</span></div>
-      <div class="about-layout"><div class="about-photo"><img src="assets/field-notes/team-collab.jpeg" alt="Shahid collaborating with a teammate" loading="lazy"><span class="mono">SHAHID SHAIKH / IN GOOD COMPANY</span></div><div class="about-copy"><h2 id="aboutTitle">Engineer by training.<br><em>Curious by default.</em></h2><p class="about-statement reveal-words">I like the moment an idea stops being a conversation and starts being something people can use.</p><p>From electronics and embedded systems to AI and full-stack products, I’m drawn to understanding how things work — and making them work better. Based in Kolhapur. Open to good problems, good teams, and what comes next.</p><div class="about-facts"><div><strong>8.42</strong><span class="mono">B.TECH CGPA</span></div><div><strong>AI × SW</strong><span class="mono">WHERE I BUILD</span></div><div><strong>∞</strong><span class="mono">LEFT TO LEARN</span></div></div></div></div>
-      <div class="toolbox"><span class="mono">A FEW TOOLS IN THE MIX</span><div>Python <i>✳</i> TypeScript <i>✳</i> React <i>✳</i> FastAPI <i>✳</i> PostgreSQL <i>✳</i> Django REST <i>✳</i> Azure <i>✳</i> TensorFlow <i>✳</i> OpenCV <i>✳</i> Gemini API <i>✳</i> Firebase <i>✳</i> Playwright <i>✳</i> OpenPyXL <i>✳</i> Git <i>✳</i> Embedded C</div></div>
+    <section class="eclipse" id="eclipse" aria-labelledby="eclipseTitle"><div class="eclipse-scene"><div class="life-quote-copy"><h2 id="eclipseTitle"><span class="life-quote-line">The secret of</span><span class="life-quote-line">getting ahead</span><span class="life-quote-line">IS GE<span class="life-zoom-letter">T</span>TING</span><span class="life-quote-line">started.</span></h2><p>Here’s a little of the life along the way.</p></div><span class="life-quote-cue">Scroll to step inside</span></div></section>
+    <section class="field-notes journey" id="field-notes" data-bg="#555D50" data-fg="#F5FFFA" data-accent="#d5fa55" aria-labelledby="notesTitle">
+      <div class="life-viewport"><div class="life-parallax" aria-hidden="true"><i></i><i></i><i></i></div><div class="life-photo-heading"><h2 id="notesTitle">Off the screen.</h2><p>People, places, and moments along the way.</p></div><div class="life-photo-wall" id="photoReel" role="region" aria-label="Photos from Shahid’s work and life"></div></div>
     </section>
-    <section class="contact journey" id="contact" data-bg="#eee7f7" data-fg="#202024" data-accent="#923127" aria-labelledby="contactTitle">
-      <div class="section-meta mono"><span>06 / YOUR NEXT WHAT IF</span><span class="availability"><i></i> OPEN TO OPPORTUNITIES</span></div>
-      <h2 id="contactTitle">LET’S MAKE<br><em>it work.</em><a href="mailto:shahidshaikhwork75@gmail.com" aria-label="Email Shahid" class="contact-arrow">↗</a></h2>
-      <div class="contact-bottom"><p>Have a messy workflow, an ambitious idea,<br>or a role where I could make a difference?</p><div class="contact-links"><a href="mailto:shahidshaikhwork75@gmail.com">shahidshaikhwork75@gmail.com <span>↗</span></a><a href="tel:+918484877820">+91 84848 77820 <span>↗</span></a><button id="copyEmail" class="mono">COPY EMAIL <span>⧉</span></button></div></div>
-      <footer><span class="mono">© 2026 SHAHID HIMMAT SHAIKH</span><div><a href="https://github.com/theshahidshaikh" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://linkedin.com/in/shahid-shaikh-connect" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="#top">Back to top ↑</a></div><span class="mono">MADE WITH CURIOSITY.</span></footer>
+    <section class="contact journey" id="contact" data-bg="#555D50" data-fg="#F5FFFA" data-accent="#d5fa55" aria-labelledby="contactTitle">
+      <p class="contact-kicker">Have something in mind?</p>
+      <h2 id="contactTitle">Let’s build<br>something useful.</h2>
+      <div class="contact-bottom"><p>A project, an opportunity, or a conversation.<br>I’d be glad to hear from you.</p><div class="contact-links"><a href="mailto:shahidshaikhwork75@gmail.com">shahidshaikhwork75@gmail.com</a><a href="tel:+918484877820">+91 84848 77820</a><button id="copyEmail" type="button">Copy email</button></div></div>
+      <footer><span>© 2026 Shahid Shaikh</span><div><a href="https://github.com/theshahidshaikh" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://linkedin.com/in/shahid-shaikh-connect" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="#top">Back to top</a></div><span>Built with curiosity.</span></footer>
     </section>
   </main>
   <div class="journey-progress" aria-hidden="true"><span id="journeyLabel">THE POSSIBILITY</span><div><i id="journeyProgress"></i></div><span id="journeyNumber">01 — 07</span></div>
   <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle" aria-describedby="dialogIntro" data-lenis-prevent><div class="dialog-shell"><header class="dialog-top"><button class="dialog-close" id="closeDialog" aria-label="Close project details">Close</button></header><div class="dialog-main"><div class="dialog-hero"><div class="dialog-copy"><h2 id="dialogTitle"></h2><p class="dialog-intro" id="dialogIntro"></p></div><div class="dialog-visual" id="dialogVisual"></div></div><section class="dialog-impact" aria-label="Project outcome"><strong id="dialogImpact"></strong><p id="dialogImpactText"></p></section><div class="dialog-detail"><article><h3>How it works</h3><p id="dialogBody"></p></article><aside class="dialog-stack"><h3>Built with</h3><div id="dialogTags" class="tags"></div></aside></div><div id="dialogLinks" class="dialog-links"></div></div></div></dialog>
   <noscript><style>.intro{display:none}.hero,.work-runway{height:auto}.hero-scene,.work-sticky{position:relative}.work-track{flex-wrap:wrap}.journey-progress,.object-stage{display:none}</style><p class="noscript-note">Enable JavaScript for the interactive project stories and scroll animations. Contact: shahidshaikhwork75@gmail.com.</p></noscript>
-  <script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script><script type="module" src="portfolio.js?v=project-covers-11"></script>
+  <dialog class="document-dialog" id="careerDocumentDialog" aria-labelledby="careerDocumentTitle" data-lenis-prevent><header><h2 id="careerDocumentTitle"></h2><button type="button" id="closeCareerDocument" aria-label="Close document preview">Close</button></header><div class="document-pages" id="careerDocumentPages" tabindex="0" aria-label="Document pages"></div></dialog>
+  <script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script><script type="module" src="portfolio.js?v=life-two-rows-30"></script>
 </body>
 </html>

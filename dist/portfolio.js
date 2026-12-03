@@ -1,5 +1,8 @@
 import { projects } from './projects.js';
-import { mountChapterGlass } from './chapter-glass.js?v=calmer-4';
+import { mountExperience } from './experience-motion.js?v=2';
+import { mountLifeTransition } from './life-transition.js?v=clear-header-9';
+import { mountLifePhotoWall } from './life-photo-wall.js?v=two-rows-5';
+import { mountChapterGlass } from './chapter-glass.js?v=experience-sweep-7';
 import { mountAtmosphere } from './atmosphere.js';
 import { mountIntroMotion } from './intro-motion.js?v=side-exit-8';
 import { heroFrame, introFrame } from './orbital-motion.js?v=glass-orbit-1';
@@ -39,7 +42,7 @@ const projectMedia = {
 };
 const projectVisual = project => (projectMedia[project.id] || mockup(project)).replace(/<span class="project-proof mono">[\s\S]*?<\/span>/g,'');
 
-$('#workTrack').innerHTML = projects.map(p => `<article class="project-card" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Read about ${p.title}" data-project="${p.id}" style="--card-bg:${p.color}"><div class="project-visual${projectMedia[p.id]?' project-visual--media':''}" aria-hidden="true">${projectVisual(p)}<span class="project-view">View project</span></div><div class="project-caption"><div><h3>${p.title}</h3><p>${p.short}</p></div></div></article>`).join('');
+$('#workTrack').innerHTML = projects.map(p => `<article class="project-card" aria-labelledby="project-card-${p.id}" data-project="${p.id}" style="--card-bg:${p.color}"><div class="project-caption"><h3 id="project-card-${p.id}">${p.title}</h3><p>${p.short}</p></div><div class="project-visual${projectMedia[p.id]?' project-visual--media':''}" aria-hidden="true">${projectVisual(p)}</div><button type="button" class="project-view" aria-haspopup="dialog" aria-label="View ${p.title}">View project</button></article>`).join('');
 
 // Add another [filename, accessible description, caption] here to extend the ribbon.
 const photos = [
@@ -56,7 +59,7 @@ const photos = [
   ['build-clip-02.mp4','A short workspace video','THE WORK IN MOTION'],
   ['build-clip-03.mp4','A short team project video','MAKING IT REAL']
 ];
-$('#photoReel').innerHTML = photos.map(([file,alt,label],i) => `<figure class="photo-card">${file.endsWith('.mp4') ? `<video src="assets/field-notes/${file}" muted loop playsinline preload="none" aria-label="${alt}"></video>` : `<img src="assets/field-notes/${file}" alt="${alt}" loading="lazy" decoding="async" draggable="false">`}<figcaption><span>${String(i+1).padStart(2,'0')} / ${label}</span><span aria-hidden="true">✳</span></figcaption></figure>`).join('');
+const lifePhotos=mountLifePhotoWall($('#photoReel'),photos,reduce);
 
 const lenis = window.Lenis && !reduce ? new window.Lenis({duration:1.35,wheelMultiplier:.75,smoothWheel:true,syncTouch:false,anchors:{offset:24},prevent:node=>Boolean(node?.closest?.('[data-lenis-prevent]'))}) : null;
 if (gsap && ScrollTrigger) {
@@ -72,7 +75,7 @@ if (gsap && ScrollTrigger) {
 }
 
 const scenes = $$('.journey');
-const labels = ['THE POSSIBILITY','THE BUILDER','THE WORK','THE EXPERIENCE','THE LIFE','THE HUMAN','LET’S CONNECT'];
+const labels = ['THE POSSIBILITY','THE BUILDER','THE WORK','THE EXPERIENCE','THE SKILLS','THE LIFE','LET’S CONNECT'];
 const stage = $('#objectStage');
 const progress = $('#journeyProgress');
 const root = document.documentElement;
@@ -92,11 +95,14 @@ function measure() {
   if(mobile||reduce) $('#workTrack').style.transform='none';
   workTravel = Math.max(0,$('#workTrack').scrollWidth - $('.project-card').offsetWidth);
   $('.work-runway').style.height = mobile || reduce ? 'auto' : `${innerHeight + workTravel/.68}px`;
-  sceneStarts = scenes.map(section=>section.getBoundingClientRect().top+scrollY);
   workTop = $('.work-runway').getBoundingClientRect().top+scrollY;
   workEnd = workTop+$('.work-runway').offsetHeight-innerHeight;
+  const experienceOverlap=!mobile&&!reduce&&$('#experience').classList.contains('experience--stacked')?innerHeight+(workEnd-workTop)*.16:0;
+  $('#experience').style.marginTop=`${-experienceOverlap}px`;
+  sceneStarts = scenes.map(section=>section.getBoundingClientRect().top+scrollY);
   eclipseTop = $('#eclipse').getBoundingClientRect().top+scrollY;
   eclipseTravel = Math.max(1,$('#eclipse').offsetHeight-innerHeight);
+  lifeTransition.measure();
 }
 
 function renderJourney() {
@@ -110,18 +116,14 @@ function renderJourney() {
   }
   const next = Math.min(index+1,scenes.length-1);
   const eclipseProgress=clamp((y-eclipseTop)/eclipseTravel);
-  const wipeProgress=reduce?(y>=sceneStarts[5]?1:0):clamp((eclipseProgress-.30)/.67);
-  const hasCrossed=wipeProgress>=.78;
-  root.style.setProperty('--bg',hasCrossed?'#eee7f7':'#fcfcfa');
-  root.style.setProperty('--fg','#202024');
-  root.style.setProperty('--accent','#923127');
+  const hasCrossed=lifeTransition.render(eclipseProgress);
+  lifePhotos.render();
+  root.style.setProperty('--bg',hasCrossed?'#555D50':'#fcfcfa');
+  root.style.setProperty('--fg',hasCrossed?'#F5FFFA':'#202024');
+  root.style.setProperty('--accent',hasCrossed?'#d5fa55':'#923127');
   document.body.classList.add('light-world');
   document.body.classList.toggle('past-eclipse',hasCrossed);
-  const wipe=$('#transitionWipe');
-  const wipeVisible=wipeProgress>0&&wipeProgress<1;
-  wipe.style.visibility=wipeVisible?'visible':'hidden';
-  wipe.style.clipPath=`circle(${wipeProgress*145}% at 50% 50%)`;
-  wipe.style.setProperty('--wipe-caption',String(clamp((wipeProgress-.65)*5)*(1-clamp((wipeProgress-.94)*17))));
+  document.body.classList.toggle('olive-world',hasCrossed);
   const active = blend>.5?next:index;
   document.body.dataset.scene = scenes[active].id;
   $('#journeyLabel').textContent = labels[active];
@@ -152,6 +154,7 @@ function renderJourney() {
   stage.style.transform='none';stage.style.zIndex='1';
   stage.style.filter='none';
   stage.style.opacity='1';
+  if(mobile||reduce){root.style.setProperty('--work-exit-alpha','1');root.style.setProperty('--work-heading-exit-y','0px');}
   if (!mobile && !reduce) {
     const p = clamp((y-workTop)/Math.max(1,workEnd-workTop));
     const cardWidth=$('.project-card').offsetWidth;
@@ -160,6 +163,8 @@ function renderJourney() {
     const entering=ease(clamp((y-entryStart)/(workTop-entryStart)));
     const crossing=clamp(p/.84);
     const leaving=ease(clamp((p-.84)/.16));
+    root.style.setProperty('--work-heading-exit-y',`${-innerHeight*.68*leaving}px`);
+    root.style.setProperty('--work-exit-alpha',String(1-clamp((p-.84)/.075)));
     const firstX=innerWidth*.5-cardWidth*.5;
     const lastX=firstX-workTravel;
     const entryX=innerWidth-cardWidth*.08;
@@ -172,6 +177,8 @@ function renderJourney() {
 
 mountIntroMotion($('#introduction'),gsap,ScrollTrigger,reduce);
 mountChapterGlass(reduce);
+mountExperience($('#experience'),gsap,ScrollTrigger,reduce);
+const lifeTransition=mountLifeTransition($('#eclipse'),reduce);
 measure();renderJourney();
 mountAtmosphere($('#atmosphere'),reduce);
 const scheduleJourney=()=>{if(!scrollQueued){scrollQueued=true;requestAnimationFrame(renderJourney);}};
@@ -199,14 +206,10 @@ Promise.all([document.fonts.ready,document.readyState==='complete'?Promise.resol
 }));
 
 if (gsap && ScrollTrigger && !reduce) {
-  gsap.fromTo('#workHeading',{y:26,opacity:0},{y:0,opacity:1,ease:'none',scrollTrigger:{trigger:'#work',start:'top 80%',end:'top 20%',scrub:true,invalidateOnRefresh:true}});
-  gsap.matchMedia().add({desktop:'(min-width:701px)',small:'(max-width:700px)'},context=>{
-    const small=context.conditions.small;
-    gsap.fromTo('.eclipse h2,.eclipse p',{opacity:1,y:0},{opacity:0,y:-70,ease:'none',scrollTrigger:{trigger:'#eclipse',start:'top top',end:()=>`+=${eclipseTravel*.45}`,scrub:.5,invalidateOnRefresh:true}});
-    gsap.to('.notes-marquee>div',{xPercent:-32,ease:'none',scrollTrigger:{trigger:'.field-notes',start:'top bottom',end:'bottom top',scrub:1}});
-    gsap.fromTo('.about-photo',{rotation:-8,y:65},{rotation:3,y:-40,ease:'none',scrollTrigger:{trigger:'.about',start:'top bottom',end:'bottom top',scrub:1}});
-    return ()=>{};
-  });
+  const skillsEntry=gsap.timeline({scrollTrigger:{trigger:'#skills',start:'top 80%',once:true}});
+  skillsEntry.fromTo('.skills-heading',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.55,ease:'power2.out',clearProps:'transform,opacity,visibility'});
+  skillsEntry.fromTo('.skill-group',{autoAlpha:0,y:34,scale:.97},{autoAlpha:1,y:0,scale:1,duration:.75,stagger:.08,ease:'power3.out',clearProps:'transform,opacity,visibility'},.12);
+  gsap.fromTo('#workHeading',{x:()=>innerWidth*.45,y:()=>innerHeight*.55,opacity:0},{x:0,y:0,opacity:1,ease:'power1.out',scrollTrigger:{trigger:'#work',start:'top 90%',end:'top 10%',scrub:.65,invalidateOnRefresh:true}});
   $$('.reveal-words').forEach(element=>{
     // Split text nodes only: preserve semantic emphasis and line breaks.
     const nodes=[];const walker=document.createTreeWalker(element,NodeFilter.SHOW_TEXT);
@@ -231,10 +234,48 @@ function openProject(id) {
   $('.dialog-shell').scrollTop=0;
   dialog.showModal();document.body.classList.add('modal-open');lenis?.stop();$('#closeDialog').focus();
 }
-$$('.project-card').forEach(card=>{card.addEventListener('click',()=>openProject(card.dataset.project));card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openProject(card.dataset.project);}});});
+$$('.project-view').forEach(button=>button.addEventListener('click',()=>openProject(button.closest('.project-card').dataset.project)));
 $('#closeDialog').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',event=>{if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();}});
 dialog.addEventListener('close',()=>{document.body.classList.remove('modal-open');lenis?.start();lastFocus?.focus({preventScroll:true});});
+
+const careerDocuments = {
+  'next24tech-certificate': {title:'Next24tech — Internship certificate', pages:['next24tech-certificate.jpeg']},
+  'next24tech-offer': {title:'Next24tech — Internship offer letter', pages:['next24tech-offer.jpg']},
+  'vaultofcodes-certificate': {title:'VaultofCodes — Python internship certificate', pages:['vaultofcodes-certificate-1.png','vaultofcodes-certificate-2.png']},
+  'vaultofcodes-offer': {title:'VaultofCodes — Internship offer letter', pages:['vaultofcodes-offer-1.png']},
+  'lihatech-certificate': {title:'LihaTech — Internship certificate', pages:['lihatech-certificate-1.png']},
+  'lihatech-internship-offer': {title:'LihaTech — Internship offer letter', pages:['lihatech-internship-offer-1.png','lihatech-internship-offer-2.png']},
+};
+const documentDialog=$('#careerDocumentDialog');
+let documentTrigger=null;
+$$('[data-career-document]').forEach(button=>button.addEventListener('click',()=>{
+  const documentInfo=careerDocuments[button.dataset.careerDocument];
+  documentTrigger=button;
+  $('#careerDocumentTitle').textContent=documentInfo.title;
+  $('#careerDocumentPages').replaceChildren(...documentInfo.pages.map((file,index)=>{
+    const image=new Image();
+    image.src=`assets/documents/${file}`;
+    image.alt=`${documentInfo.title}, page ${index+1} of ${documentInfo.pages.length}`;
+    return image;
+  }));
+  documentDialog.showModal();
+  $('#careerDocumentPages').scrollTop=0;
+  document.body.classList.add('modal-open');
+  lenis?.stop();
+  $('#closeCareerDocument').focus();
+}));
+$('#closeCareerDocument').addEventListener('click',()=>documentDialog.close());
+documentDialog.addEventListener('click',event=>{
+  if(event.target!==documentDialog)return;
+  const rect=documentDialog.getBoundingClientRect();
+  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)documentDialog.close();
+});
+documentDialog.addEventListener('close',()=>{
+  document.body.classList.remove('modal-open');
+  lenis?.start();
+  documentTrigger?.focus({preventScroll:true});
+});
 
 const menu=$('#mobileMenu'), menuButton=$('.menu-toggle');
 function toggleMenu(open){menu.classList.toggle('is-open',open);menu.inert=!open;$('main').inert=open;menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation');document.body.classList.toggle('menu-open',open);if(open){lenis?.stop();menu.querySelector('a').focus();}else lenis?.start();}
@@ -244,47 +285,12 @@ addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.classList.conta
 menu.addEventListener('keydown',event=>{if(event.key!=='Tab')return;const links=[...menu.querySelectorAll('a')];if(!event.shiftKey&&document.activeElement===links.at(-1)){event.preventDefault();menuButton.focus();}else if(event.shiftKey&&document.activeElement===links[0]){event.preventDefault();menuButton.focus();}});
 menuButton.addEventListener('keydown',event=>{if(event.key==='Tab'&&menu.classList.contains('is-open')){event.preventDefault();menu.querySelector(event.shiftKey?'a:last-child':'a').focus();}});
 
-const reel=$('#photoReel');
-const photoCards=[...reel.children];
-let reelQueued=false;
-function renderRibbon(){
-  const width=reel.clientWidth, center=reel.scrollLeft+width/2;
-  // Read untransformed layout before writing transforms: no per-card layout thrashing.
-  const offsets=photoCards.map(card=>(card.offsetLeft+card.offsetWidth/2-center)/(width/2));
-  let closest=0;
-  offsets.forEach((offset,i)=>{
-    if(Math.abs(offset)<Math.abs(offsets[closest]))closest=i;
-    const distance=clamp(offset,-1.4,1.4),card=photoCards[i];
-    card.style.setProperty('--arc-y',`${reduce?0:-distance*distance*(mobile?19:40)}px`);
-    card.style.setProperty('--arc-turn',`${reduce?0:-distance*17}deg`);
-    card.style.setProperty('--arc-rotate',`${reduce?0:distance*3}deg`);
-    card.style.setProperty('--arc-scale',String(reduce?1:1-Math.min(1,Math.abs(distance))*.07));
-  });
-  $('#photoCount').textContent=`${String(closest+1).padStart(2,'0')} / ${String(photos.length).padStart(2,'0')}`;
-  $('#photoPrev').disabled=reel.scrollLeft<2;
-  $('#photoNext').disabled=reel.scrollLeft>=reel.scrollWidth-width-2;
-  reelQueued=false;
-}
-const queueRibbon=()=>{if(!reelQueued){reelQueued=true;requestAnimationFrame(renderRibbon);}};
-const movePhotos=direction=>reel.scrollBy({left:direction*(photoCards[0].offsetWidth+(mobile?14:20))*(mobile?1:2),behavior:reduce?'auto':'smooth'});
-$('#photoPrev').addEventListener('click',()=>movePhotos(-1));
-$('#photoNext').addEventListener('click',()=>movePhotos(1));
-reel.addEventListener('scroll',queueRibbon,{passive:true});
-addEventListener('resize',queueRibbon);document.fonts.ready.then(queueRibbon);renderRibbon();
-reel.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();movePhotos(event.key==='ArrowRight'?1:-1);}});
-let drag=null;
-reel.addEventListener('pointerdown',event=>{if(event.pointerType!=='mouse'||event.button!==0)return;drag={x:event.clientX,scroll:reel.scrollLeft};reel.setPointerCapture(event.pointerId);reel.classList.add('is-dragging');});
-reel.addEventListener('pointermove',event=>{if(drag)reel.scrollLeft=drag.scroll-(event.clientX-drag.x);});
-const endDrag=()=>{drag=null;reel.classList.remove('is-dragging');};reel.addEventListener('pointerup',endDrag);reel.addEventListener('pointercancel',endDrag);
-const videoObserver=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{if(isIntersecting&&!reduce)target.play().catch(()=>{});else target.pause();}),{root:reel,threshold:.4});
-$$('video').forEach(video=>videoObserver.observe(video));
-
 $('#copyEmail').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText('shahidshaikhwork75@gmail.com');$('#copyEmail').textContent='EMAIL COPIED ✓';}
   catch{$('#copyEmail').textContent='shahidshaikhwork75@gmail.com';}
 });
 const gmailLink=document.createElement('a');
-gmailLink.className='email-web mono';gmailLink.href='https://mail.google.com/mail/?view=cm&fs=1&to=shahidshaikhwork75@gmail.com';gmailLink.target='_blank';gmailLink.rel='noopener noreferrer';gmailLink.textContent='OR OPEN GMAIL ↗';$('.contact-links').append(gmailLink);
+gmailLink.className='email-web';gmailLink.href='https://mail.google.com/mail/?view=cm&fs=1&to=shahidshaikhwork75@gmail.com';gmailLink.target='_blank';gmailLink.rel='noopener noreferrer';gmailLink.textContent='Open Gmail';$('.contact-links').append(gmailLink);
 
 const cursor=$('#cursor');
 if(matchMedia('(pointer:fine)').matches&&!reduce){

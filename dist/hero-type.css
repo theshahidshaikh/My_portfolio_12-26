@@ -2,6 +2,8 @@
 .header{position:fixed!important;top:0;left:0;right:0;z-index:30;background:rgba(255,255,255,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 @media(min-width:901px) and (min-height:620px){.intro-stage.is-sequenced{height:calc(280svh + var(--intro-travel))}.is-sequenced .intro-profile{padding-top:100px;transform:translate3d(var(--intro-exit-photo,0px),0,0)!important}.is-sequenced .introduction-copy{transform:translate3d(var(--intro-exit-card-x,0px),var(--intro-exit-card-y,0px),0)!important}.is-sequenced .intro-viewport{scroll-margin-top:82px}.work{margin-top:-100svh}}
 .header .wordmark{display:flex;flex-direction:column;align-items:stretch;gap:0;line-height:.92;font-size:32px;letter-spacing:.01em;font-weight:400;flex:0 0 auto;min-width:132px}
+.header .wordmark{position:relative;isolation:isolate}
+.header .wordmark:before{content:'';position:absolute;inset:-10px -22px;z-index:-1;border-radius:50%;background:radial-gradient(ellipse at 35% 45%,#ffffffde 0%,#e4edcf94 38%,#bddaf25c 65%,transparent 78%);filter:blur(13px);pointer-events:none}
 .header .wordmark span{display:block;position:static;margin:0;color:#202024;vertical-align:baseline}
 .header .wordmark .wordmark-first{font:500 1em/.94 Georgia,serif;letter-spacing:.035em}
 .header .wordmark .wordmark-last{font:800 .91em/1 Manrope,Arial,sans-serif;letter-spacing:.015em;margin-top:2px}
