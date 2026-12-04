@@ -1,4 +1,6 @@
 import { mountLifeExit } from './life-exit.js?v=footer-exit-8';
+import { mediaManifest } from './media-manifest.js';
+import { mountDeferredMedia } from './media-loading.js';
 
 export function mountLifePhotoWall(wall,photos,reduce){
   const thoughts=[
@@ -14,12 +16,15 @@ export function mountLifePhotoWall(wall,photos,reduce){
   }
   wall.innerHTML=media.map(([file,alt,,poster,width=1280,height=720],index)=>{
     const video=file.endsWith('.mp4');
+    const image=mediaManifest[file];
+    const variants=image?.variants;
     const content=video
-      ?`<video src="assets/field-notes/${file}" poster="assets/field-notes/${poster}" aria-label="${alt}" width="${width}" height="${height}" autoplay muted loop controls playsinline preload="metadata"></video>`
-      :`<img src="assets/field-notes/${file}" alt="${alt}" width="480" height="320" decoding="async" draggable="false">`;
+      ?`<video data-src="assets/field-notes/${file}" data-poster="assets/field-notes/${poster}" aria-label="${alt}" width="${width}" height="${height}" muted loop controls playsinline preload="none"></video>`
+      :`<img data-src="assets/field-notes/${variants?.[0][0]||file}"${variants?` data-srcset="${variants.map(([src,size])=>`assets/field-notes/${src} ${size}w`).join(', ')}" sizes="(max-width:700px) 45vw, (max-width:1100px) 30vw, 23vw"`:''} alt="${alt}" width="${image?.width||480}" height="${image?.height||320}" loading="lazy" decoding="async" draggable="false">`;
     const thought=index%7===4?`<blockquote class="life-photo-frame life-quote-card life-quote-card--${Math.floor(index/7)%2}"><p>${thoughts[Math.floor(index/7)]}</p></blockquote>`:'';
     return `<figure class="life-photo-frame${video&&width>height?' life-photo-frame--wide':''}">${content}</figure>${thought}`;
   }).join('');
+  mountDeferredMedia(wall);
   const frames=[...wall.children];
   let bottomFrame;
   function finishBottom(){
@@ -85,15 +90,24 @@ export function mountLifePhotoWall(wall,photos,reduce){
   addEventListener('resize',measure,{passive:true});
   const viewport=wall.closest('.life-viewport');
   const exit=mountLifeExit(section,viewport,reduce,()=>runway);
+  const heading=section.querySelector('.life-photo-heading');
+  let previousProgress=-1;
+  let previousExit=false;
   function render(){
+    const top=section.getBoundingClientRect().top;
+    if(top>innerHeight+200&&!previousExit)return {exiting:false};
     const exitState=exit.render();
+    previousExit=exitState.exiting;
     if(reduce)return exitState;
-    const progress=Math.max(0,Math.min(1,-section.getBoundingClientRect().top/runway));
+    const progress=Math.max(0,Math.min(1,-top/runway));
     const eased=progress*progress*(3-2*progress);
-    wall.style.transform=`scale(${.76+.24*eased})`;
-    section.querySelector('.life-photo-heading').style.transform=`translateY(${16*(1-eased)}px)`;
-    wall.style.willChange=progress<1?'transform':'auto';
-    if(!exitState.exiting)viewport.style.transform=`translateY(${Math.max(0,Math.min(runway,-section.getBoundingClientRect().top))}px)`;
+    if(progress!==previousProgress){
+      wall.style.transform=`scale(${.76+.24*eased})`;
+      heading.style.transform=`translateY(${16*(1-eased)}px)`;
+      wall.style.willChange=progress<1?'transform':'auto';
+      previousProgress=progress;
+    }
+    if(!exitState.exiting)viewport.style.transform=`translateY(${Math.max(0,Math.min(runway,-top))}px)`;
     return exitState;
   }
   return {render};

@@ -8,6 +8,7 @@ export function mountAtmosphere(canvas, reducedMotion) {
   const draw=time=>{
     if(!reducedMotion)requestAnimationFrame(draw);
     if(document.hidden||(!reducedMotion&&time-lastFrame<1000/28))return;
+    if(document.body.classList.contains('olive-world')||document.body.classList.contains('contact-in-view')||document.querySelector('#chapterBackdrop').style.opacity==='1'||(document.body.dataset.scene==='hero'&&document.body.classList.contains('hero-webgl')))return;
     lastFrame=time;
     const light=true;
     const ink='132,102,174';

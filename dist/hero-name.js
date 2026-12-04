@@ -5,7 +5,7 @@ export function createNameGeometry(typeface,text='Shahid'){
  const font=new FontLoader().parse(typeface);
  const geometry=new T.ExtrudeGeometry(font.generateShapes(text,1),{
   depth:.10,bevelEnabled:true,bevelThickness:.10,bevelSize:.045,
-  bevelSegments:12,curveSegments:24,steps:1
+  bevelSegments:8,curveSegments:16,steps:1
  });
  geometry.computeBoundingBox();
  const width=geometry.boundingBox.max.x-geometry.boundingBox.min.x;

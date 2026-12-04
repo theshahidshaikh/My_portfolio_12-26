@@ -6,16 +6,27 @@ import { pendantScrollPose, swipeSpinVelocity, advanceSpinner } from './orbital-
 import { createPendant, studioEnvironment } from './hero-pendant.js';
 
 // Reuses the verified reference rendering pipeline. Personal copy/artwork live separately.
+const jsonAssets=new Map();
+function loadJSON(path){
+ const url=new URL(path,import.meta.url).href;
+ if(!jsonAssets.has(url))jsonAssets.set(url,fetch(url).then(response=>{if(!response.ok)throw Error('Animation asset unavailable');return response.json()}));
+ return jsonAssets.get(url);
+}
+let stickerTextures;
 export async function mountSculpture(canvas,state,options={}){
  const text=options.text||'Shahid';
  const [shaders,flareShaders,fontData,nameTypeface,textures]=await Promise.all([
-  fetch(new URL('./haoqi-study/shaders.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('Glass shaders unavailable');return r.json()}),
-  fetch(new URL('./haoqi-study/flare-shaders.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('Flare shaders unavailable');return r.json()}),
-  fetch(new URL('./assets/monogram-font.json',import.meta.url)).then(r=>r.json()),
-  fetch(new URL(options.typeface||'./assets/type/shahid-script.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('Name typeface unavailable');return r.json()}),
-  createHeroStickers(T)
+  loadJSON('./haoqi-study/shaders.json'),
+  loadJSON('./haoqi-study/flare-shaders.json'),
+  loadJSON('./assets/monogram-font.json'),
+  loadJSON(options.typeface||'./assets/type/shahid-script.json'),
+  stickerTextures||=createHeroStickers(T)
  ]);
- const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;
+ if(options.shouldAbort?.())throw Error('Opening animation skipped');
+ options.onProgress?.('Preparing animation',.55);
+ const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});
+ const modest=matchMedia('(pointer:coarse)').matches||navigator.hardwareConcurrency<=4;
+ renderer.setPixelRatio(Math.min(devicePixelRatio,modest?1:1.5));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(45,1,.1,1000);camera.position.z=24;
  const quadScene=new T.Scene(),quadCamera=new T.OrthographicCamera(-1,1,1,-1,0,2),quad=new T.Mesh(new T.PlaneGeometry(2,2));quad.frustumCulled=false;quadScene.add(quad);
  const res=new T.Vector2(1,1),screenRes=new T.Vector2(),pos=new T.Vector2(.5,.5),target=new T.Vector2(.5,.5),time={value:0};
@@ -112,9 +123,18 @@ export async function mountSculpture(canvas,state,options={}){
  function resize(){renderWidth=state.renderWidth;renderHeight=state.renderHeight;small=renderWidth<1024;renderer.setSize(renderWidth,renderHeight,false);camera.aspect=renderWidth/renderHeight;camera.fov=T.MathUtils.radToDeg(2*Math.atan(Math.tan(T.MathUtils.degToRad(small?38:60)/2)/camera.aspect));camera.updateProjectionMatrix();res.set(Math.max(1,Math.floor(renderWidth*.3)),Math.max(1,Math.floor(renderHeight*.3)));read.setSize(res.x,res.y);write.setSize(res.x,res.y);renderer.getDrawingBufferSize(screenRes);refraction.setSize(Math.floor(screenRes.x*.5),Math.floor(screenRes.y*.5));baseTarget.setSize(screenRes.x,screenRes.y);composedTarget.setSize(screenRes.x,screenRes.y);flare.setSize(screenRes.x,screenRes.y);flare.flareMaterial.uniforms.uStreakScale.value=8*renderWidth/1920*(small?2:1);fluid.setSize(screenRes.x,screenRes.y);fluid.setDisplayMetrics(renderWidth,renderHeight,renderer.getPixelRatio());signature.scale.setScalar(small?19:22);glassMeshes.forEach(m=>m.material.uniforms.uLoop.value=small?2:3);pendant.position.set(small?6.6:11.3,small?-5.4:-4,-2);pendant.scale.setScalar(small?.58:.8)}
  function ease(x){let t=x;for(let i=0;i<8;i++){const a=((2.95*t-3.93)*t+1.98)*t-x,b=(8.85*t-7.86)*t+1.98;if(Math.abs(a)<1e-7||Math.abs(b)<1e-7)break;t=T.MathUtils.clamp(t-a/b,0,1)}return(3-2*t)*t*t}
  resize();spawn();
+ options.onProgress?.('Preparing graphics',.75);
+ const originalLayers=camera.layers.mask;camera.layers.enable(11);camera.layers.enable(12);
+ await renderer.compileAsync(scene,camera);camera.layers.mask=originalLayers;
+ for(const pass of [...passes,output]){quad.material=pass;await renderer.compileAsync(quadScene,quadCamera);}
+ if(options.shouldAbort?.()){renderer.dispose();throw Error('Opening animation skipped');}
+ options.onProgress?.('Rendering animation',.95);
+ let completeFirstFrame;
+ const firstFrame=new Promise(resolve=>completeFirstFrame=resolve);
  canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();renderer.setAnimationLoop(null);canvas.parentElement.classList.remove('webgl-ready');if(!options.sceneElement)document.body.classList.remove('hero-webgl');});
  renderer.setAnimationLoop(now=>{
-  if(document.hidden||!state.hero){spinControl.hidden=true;last=now;return;}
+  if(options.shouldAbort?.()){renderer.setAnimationLoop(null);renderer.dispose();completeFirstFrame?.();return;}
+  if(document.hidden||(!state.hero&&!completeFirstFrame)){spinControl.hidden=true;last=now;return;}
   if(now-last<1000/32)return;const dt=Math.min((now-last)/1000||.016,.08);last=now;
   if(renderWidth!==state.renderWidth||renderHeight!==state.renderHeight)resize();
   if(!state.started&&options.startWhen?.())state.started=true;
@@ -149,6 +169,9 @@ export async function mountSculpture(canvas,state,options={}){
   if(state.whiteReveal>0){quad.material=whiteReveal;renderer.render(quadScene,quadCamera);}
   renderer.autoClear=autoClear;canvas.dataset.whiteReveal=(state.whiteReveal||0).toFixed(3);
   canvas.dataset.signature=text;canvas.dataset.particleEffects='none';canvas.dataset.particleCount=String(stickers.filter(s=>s.mesh.visible).length);canvas.dataset.pendantMaterial='gold-diamond';state.impulse*=.94;
+  if(completeFirstFrame){canvas.dataset.firstFrame='ready';completeFirstFrame();completeFirstFrame=null;}
  });
+ await firstFrame;
+ if(options.shouldAbort?.())throw Error('Opening animation skipped');
  if(!options.sceneElement)document.body.classList.add('hero-webgl');return renderer;
 }

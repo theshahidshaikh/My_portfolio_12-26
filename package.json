@@ -5,9 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "python -m http.server 4174 --bind 127.0.0.1 --directory dist",
-    "verify": "node verify.mjs"
+    "build": "node scripts/build-site.mjs",
+    "verify:site": "npm run build && node scripts/verify-site.mjs",
+    "test:performance": "python scripts/check-performance.py",
+    "test:hero": "python scripts/check-hero-render.py",
+    "preview": "python -m http.server 4175 --bind 127.0.0.1 --directory site",
+    "verify": "npm run verify:site",
+    "verify:legacy": "node verify.mjs"
   },
-  "dependencies": {
-    "@designcodeio/threeui": "1.2.0"
+  "devDependencies": {
+    "esbuild": "0.25.12"
   }
 }

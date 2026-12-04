@@ -7,12 +7,15 @@ import { mountChapterGlass } from './chapter-glass.js?v=experience-sweep-7';
 import { mountAtmosphere } from './atmosphere.js';
 import { mountIntroMotion } from './intro-motion.js?v=side-exit-8';
 import { heroFrame, introFrame } from './orbital-motion.js?v=glass-orbit-1';
+import { mountLoadingScreen } from './loading.js';
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const gsap = window.gsap;
 const ScrollTrigger = window.ScrollTrigger;
+const loading=mountLoadingScreen(reduce);
+const heroModule=reduce?null:import('./hero-scene.js?v=optimized-5');
 const clamp = (n, min = 0, max = 1) => Math.min(max, Math.max(min, n));
 const mix = (a, b, t) => a + (b - a) * t;
 let mobile = innerWidth <= 700;
@@ -34,12 +37,12 @@ const mockup = (p) => {
 };
 
 const projectMedia = {
-  sap: `<img class="project-media project-media--contain" src="assets/projects/sap-studio-cover-v1.png" alt="Illustrative SAP automation cover based on the project recording, with SAP Post Document and an Excel transaction sheet using sample data." loading="lazy" decoding="async">`,
-  excel: `<img class="project-media project-media--contain" src="assets/projects/excel-studio-cover-v1.png" alt="Illustrative Excel automation cover showing a sample assessment workbook alongside PostgreSQL records and an Azure Databricks notebook." loading="lazy" decoding="async">`,
-  liha: `<img class="project-media project-media--contain" src="assets/projects/lihatech-homepage.png" alt="" loading="lazy" decoding="async"><span class="project-proof mono">LIVE LIHATECH WEBSITE CAPTURE</span>`,
-  inspection: `<img class="project-media project-media--contain" src="assets/projects/inspection-hub.png" alt="" loading="lazy" decoding="async"><span class="project-proof mono">ACTUAL CALIBRATION DASHBOARD</span>`,
-  gst: `<img class="project-media project-media--contain" src="assets/projects/gst-invoice.png" alt="" loading="lazy" decoding="async"><span class="project-proof mono">ACTUAL GST MANAGEMENT SYSTEM</span>`,
-  parts: `<img class="project-media project-media--contain" src="assets/projects/parts-monitoring-visual.png" alt="" loading="lazy" decoding="async"><span class="project-proof mono">BASED ON THE REAL PARTS WORKFLOW</span>`
+  sap: `<img class="project-media project-media--contain" src="assets/projects/sap-studio-cover-v1.webp" alt="Illustrative SAP automation cover based on the project recording, with SAP Post Document and an Excel transaction sheet using sample data." loading="lazy" decoding="async">`,
+  excel: `<img class="project-media project-media--contain" src="assets/projects/excel-studio-cover-v1.webp" alt="Illustrative Excel automation cover showing a sample assessment workbook alongside PostgreSQL records and an Azure Databricks notebook." loading="lazy" decoding="async">`,
+  liha: `<img class="project-media project-media--contain" src="assets/projects/lihatech-homepage.webp" alt="" loading="lazy" decoding="async"><span class="project-proof mono">LIVE LIHATECH WEBSITE CAPTURE</span>`,
+  inspection: `<img class="project-media project-media--contain" src="assets/projects/inspection-hub.webp" alt="" loading="lazy" decoding="async"><span class="project-proof mono">ACTUAL CALIBRATION DASHBOARD</span>`,
+  gst: `<img class="project-media project-media--contain" src="assets/projects/gst-invoice.webp" alt="" loading="lazy" decoding="async"><span class="project-proof mono">ACTUAL GST MANAGEMENT SYSTEM</span>`,
+  parts: `<img class="project-media project-media--contain" src="assets/projects/parts-monitoring-visual.webp" alt="" loading="lazy" decoding="async"><span class="project-proof mono">BASED ON THE REAL PARTS WORKFLOW</span>`
 };
 const projectVisual = project => (projectMedia[project.id] || mockup(project)).replace(/<span class="project-proof mono">[\s\S]*?<\/span>/g,'');
 
@@ -95,14 +98,6 @@ const labels = ['THE POSSIBILITY','THE BUILDER','THE WORK','THE EXPERIENCE','THE
 const stage = $('#objectStage');
 const progress = $('#journeyProgress');
 const root = document.documentElement;
-const fromHex = hex => hex.match(/\w\w/g).map(value=>parseInt(value,16));
-const color = (a,b,t) => `rgb(${fromHex(a).map((v,i)=>Math.round(mix(v,fromHex(b)[i],t))).join(', ')})`;
-const luminance = rgb => rgb.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
-const readable = (bg,a,b) => {
-  const l=luminance(bg), contrast=hex=>{const f=luminance(fromHex(hex));return (Math.max(l,f)+.05)/(Math.min(l,f)+.05);};
-  const best=contrast(a)>=contrast(b)?a:b;
-  return contrast(best)>=4.5?best:(contrast('#000000')>=contrast('#ffffff')?'#000000':'#ffffff');
-};
 let sceneStarts = [], workTravel = 0, workTop = 0, workEnd = 1, eclipseTop = 0, eclipseTravel = 1, scrollQueued = false;
 export const sculptureState = {pointerX:0,pointerY:0,renderWidth:480,renderHeight:480,meshScale:1,hero:true,heroProgress:0,impulse:0,paused:false,started:false,burst:null};
 
@@ -158,7 +153,7 @@ function renderJourney() {
   root.style.setProperty('--intro-content-visibility',contentEntry>0?'visible':'hidden');
   const chapterBackdrop=$('#chapterBackdrop');
   chapterBackdrop.style.opacity=String(whiteReveal>=1?1:0);
-  sculptureState.hero=y<vh*1.15&&!reduce;
+  sculptureState.hero=y<vh*1.15&&!reduce&&!sculptureState.disabled;
   sculptureState.whiteReveal=whiteReveal;
   root.style.setProperty('--intro-surface',String(clamp((whiteReveal-.9)/.1)));
   sculptureState.introProgress=introProgress;
@@ -327,12 +322,22 @@ function orient(event){if(reduce||!mobile)return;sculptureState.pointerX=clamp((
 async function enableSensors(){try{if(!window.DeviceOrientationEvent||reduce)return;if(typeof DeviceOrientationEvent.requestPermission==='function'&&await DeviceOrientationEvent.requestPermission()!=='granted')return;addEventListener('deviceorientation',orient,{passive:true});}catch{/* Optional enhancement; touch scrolling remains native. */}}
 addEventListener('touchstart',enableSensors,{once:true,passive:true});
 
-function finishIntro(){
-  const intro=$('#intro');if(!intro)return;intro.classList.add('is-complete');
-  if(gsap&&!reduce){gsap.to(intro,{yPercent:-105,duration:.85,ease:'power4.inOut',onComplete:()=>{intro.remove();sculptureState.started=true;}});}
-  else {intro.remove();sculptureState.started=true;}
+function useStaticHero(){
+  sculptureState.disabled=true;sculptureState.hero=false;
+  stage.classList.add('webgl-fallback');document.body.classList.remove('hero-webgl');
+  loading.finish(true);
 }
-if(gsap&&!reduce){const counter={n:0};gsap.to(counter,{n:100,duration:1.6,ease:'power2.inOut',onUpdate:()=>{if(!$('#loadCount'))return;$('#loadCount').textContent=`${String(Math.round(counter.n)).padStart(2,'0')}%`;$('#loadPhase').textContent=counter.n<38?'Loading content':counter.n<80?'Preparing visuals':'Ready';}});gsap.to('.intro-bar',{scaleX:1,duration:1.6,ease:'power2.inOut'});setTimeout(finishIntro,1800);}else finishIntro();
-
-if(!reduce)import('./hero-scene.js?v=contact-polish-4').then(({mountSculpture})=>mountSculpture($('#sculpture'),sculptureState)).then(()=>stage.classList.add('webgl-ready')).catch(error=>{stage.classList.add('webgl-fallback');console.warn('Glass hero fallback:',error.message);});
+addEventListener('hero-fallback',useStaticHero,{once:true});
+const criticalImages=new Image();criticalImages.src='assets/type/shahid-signature.svg';
+const imageReady=criticalImages.decode().catch(()=>{});
+if(reduce){imageReady.then(()=>loading.finish());}
+else heroModule.then(async({mountSculpture})=>{
+  loading.update('Loading images',.3);
+  await imageReady;
+  if(loading.closed)return;
+  const renderer=await mountSculpture($('#sculpture'),sculptureState,{onProgress:loading.update,shouldAbort:()=>sculptureState.disabled});
+  if(loading.closed){renderer.setAnimationLoop(null);renderer.dispose();return;}
+  stage.classList.add('webgl-ready');sculptureState.started=true;
+  performance.mark('hero-ready');loading.finish();
+}).catch(error=>{useStaticHero();console.warn('Glass hero fallback:',error.message);});
 
