@@ -43,7 +43,7 @@ export function mountIntroMotion(section, gsap, ScrollTrigger, reduce) {
     return () => stage.classList.remove('is-sequenced');
   });
 
-  media.add({desktop:'(min-width:901px)',small:'(max-width:900px)'}, context=>{
+  media.add({desktop:'(min-width:901px)',small:'(min-width:701px) and (max-width:900px)'}, context=>{
     const small = context.conditions.small;
     gsap.fromTo(section.querySelector('.about-portrait-scene'),
       {x:small?-80:-innerWidth*.65,y:small?60:30,scale:.98},

@@ -145,8 +145,8 @@ function renderJourney() {
   const transition=introFrame(y,sceneStarts[1],vh);
   const introProgress=transition.progress;
   const whiteReveal=reduce?(y>=sceneStarts[1]?1:0):clamp((y-vh*.18)/(vh*.97));
-  root.style.setProperty('--hero-copy-visibility',y>vh*.18?'hidden':'visible');
-  const contentEntry=reduce?(y>=sceneStarts[1]?1:0):clamp((y-vh*1.15)/(vh*.4));
+  root.style.setProperty('--hero-copy-visibility',y>vh*(mobile?.72:.18)?'hidden':'visible');
+  const contentEntry=reduce?(y>=sceneStarts[1]?1:0):mobile?clamp((y-sceneStarts[1]+vh*.8)/(vh*.35)):clamp((y-vh*1.15)/(vh*.4));
   const contentEase=contentEntry*contentEntry*(3-2*contentEntry);
   root.style.setProperty('--intro-content-opacity',String(contentEase));
   root.style.setProperty('--intro-content-y',`${(1-contentEase)*46}px`);
@@ -230,7 +230,9 @@ if (gsap && ScrollTrigger && !reduce) {
   const skillsEntry=gsap.timeline({scrollTrigger:{trigger:'#skills',start:'top 80%',once:true}});
   skillsEntry.fromTo('.skills-heading',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.55,ease:'power2.out',clearProps:'transform,opacity,visibility'});
   skillsEntry.fromTo('.skill-group',{autoAlpha:0,y:34,scale:.97},{autoAlpha:1,y:0,scale:1,duration:.75,stagger:.08,ease:'power3.out',clearProps:'transform,opacity,visibility'},.12);
-  gsap.fromTo('#workHeading',{x:()=>innerWidth*.45,y:()=>innerHeight*.55,opacity:0},{x:0,y:0,opacity:1,ease:'power1.out',scrollTrigger:{trigger:'#work',start:'top 90%',end:'top 10%',scrub:.65,invalidateOnRefresh:true}});
+  gsap.matchMedia().add('(min-width:701px)',()=>{
+    gsap.fromTo('#workHeading',{x:()=>innerWidth*.45,y:()=>innerHeight*.55,opacity:0},{x:0,y:0,opacity:1,ease:'power1.out',scrollTrigger:{trigger:'#work',start:'top 90%',end:'top 10%',scrub:.65,invalidateOnRefresh:true}});
+  });
   $$('.reveal-words').forEach(element=>{
     // Split text nodes only: preserve semantic emphasis and line breaks.
     const nodes=[];const walker=document.createTreeWalker(element,NodeFilter.SHOW_TEXT);

@@ -3,7 +3,7 @@ export function mountExperience(section,gsap,ScrollTrigger,reduce){
   const cards=[...section.querySelectorAll('.career-card')];
   const heading=section.querySelector('.career-heading');
   const media=gsap.matchMedia();
-  media.add('(min-width:701px) and (min-height:650px), (max-width:700px) and (min-height:800px)',()=>{
+  media.add('(min-width:701px) and (min-height:650px)',()=>{
     section.classList.add('experience--stacked');
     const timeline=gsap.timeline({scrollTrigger:{trigger:section,start:'top top',end:'bottom bottom',scrub:true,invalidateOnRefresh:true}});
     timeline.fromTo(heading,{y:140,opacity:0},{y:0,opacity:1,duration:.55,ease:'power2.out'},0);

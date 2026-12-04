@@ -1,0 +1,145 @@
+.project-rail{display:contents}
+.mobile-swipe-cue{display:none}
+@media(max-width:700px){
+  :root{--pad:18px}
+  html{scroll-padding-top:76px}
+  .header{height:70px;padding-inline:18px}
+  .header .wordmark{font-size:21px;min-width:100px}
+  .header .menu-toggle{min-width:64px;min-height:44px;font-size:10px}
+  .mobile-menu{padding:100px 24px 32px}
+  .mobile-menu a{font:800 clamp(28px,8vw,40px)/1.3 Manrope,Arial,sans-serif;padding:16px 0;letter-spacing:-.04em}
+  .hero-reference{height:180svh}
+  .hero-reference .hero-scene{height:100svh;min-height:100svh}
+  .hero-reference #heroTitle{top:100px;left:18px;width:calc(100% - 36px);font-size:clamp(34px,9vw,44px);line-height:1.04}
+  .hero-reference .hero-topline{left:18px;right:18px;bottom:126px;width:auto;max-width:365px}
+  .hero-reference .hero-bio{font-size:15px;line-height:1.55;letter-spacing:-.02em}
+  .hero-reference .hero-bottom{left:18px;bottom:54px}
+  .hero-reference .hero-bottom .hero-actions{display:flex;gap:10px}
+  .hero-reference .hero-bottom .hero-actions a{min-height:46px;font-size:13px;padding:12px 16px;border-radius:10px}
+  .personal-intro{margin-top:-80svh;min-height:0}
+  .personal-intro .intro-viewport{padding:78px 18px 28px;min-height:0;display:block}
+  .personal-intro .introduction-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;text-align:left;max-width:none;transform:none!important;perspective:none}
+  .intro-profile{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:12px;transform:none;transition:none}
+  .personal-intro .intro-section-heading h2{font:800 clamp(20px,5.5vw,26px)/1.1 Manrope,Arial,sans-serif;letter-spacing:-.06em;margin-bottom:12px}
+  .intro-section-heading>p{font:500 13px/1.6 Manrope,Arial,sans-serif;max-width:24ch;margin:0}
+  .personal-intro .intro-portrait{width:100%;height:220px;max-height:none;aspect-ratio:auto}
+  .personal-intro .intro-portrait img{filter:drop-shadow(5px 12px 12px #26302c20)}
+  .personal-intro .introduction-copy{transform:none;transition:none;min-width:0}
+  .mobile-swipe-cue{display:flex;justify-content:space-between;align-items:center;gap:12px;font:700 11px/1.5 Manrope,Arial,sans-serif;letter-spacing:.01em;color:#52604f;margin:0 0 12px}
+  .mobile-swipe-cue>span{font-size:10px;font-weight:600;white-space:nowrap}
+  .intro-feature-track,.career-stack{display:flex;align-items:stretch;gap:12px;margin:0 -18px;padding:0 18px 14px;max-width:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#70836566 transparent}
+  .intro-feature{flex:0 0 min(84vw,340px);min-width:0;scroll-snap-align:start}
+  .intro-feature .journey-card{height:100%;min-height:0;padding:22px 20px;border-radius:20px}
+  .journey-card-label{display:block;font-size:10px;margin-bottom:14px}
+  .personal-intro .intro-feature h3{font:800 23px/1.15 Manrope,Arial,sans-serif;letter-spacing:-.045em;text-align:left;margin-bottom:14px;text-shadow:none;text-wrap:pretty}
+  .personal-intro .intro-feature p{font:500 13px/1.65 Manrope,Arial,sans-serif;letter-spacing:0;max-width:none;margin:0}
+  .work{padding:72px 18px 30px;margin-top:0}
+  .work .work-sticky{position:relative;display:block;height:auto;min-height:0;margin:0;padding:0;overflow:visible}
+  .work-title{position:relative;top:auto;left:auto;right:auto;text-align:left;margin-bottom:20px}
+  .work-title h2,.career-heading h2,.skills-heading h2{font-size:30px;line-height:1.1}
+  .work-title>p{font-size:13px;line-height:1.6;margin:12px 0 18px;max-width:36ch}
+  .work-title .mobile-swipe-cue{margin-bottom:0}
+  .project-rail{display:block;margin:0 -18px;padding:0 18px 14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#70836566 transparent}
+  .work-track{gap:12px;will-change:auto;transform:none!important}
+  .project-card{--project-width:min(80vw,310px);--project-height:clamp(360px,52svh,420px);flex:0 0 var(--project-width);width:var(--project-width);height:var(--project-height);min-height:0;padding:18px;gap:12px;border-radius:20px;scroll-snap-align:start}
+  .project-caption h3{font-size:29px;line-height:1.03}
+  .project-caption p{font-size:13px;line-height:1.5;margin-top:10px}
+  .project-visual{min-height:90px;border-radius:10px}
+  .project-view{min-height:44px;font-size:13px;padding:10px 12px}
+  .experience{min-height:0;height:auto}
+  .experience-sticky{padding:72px 18px 32px}
+  .career-heading{text-align:left;margin-bottom:22px}
+  .career-heading>p{font-size:13px;line-height:1.6;margin:12px 0 18px;max-width:38ch}
+  .career-heading .mobile-swipe-cue{margin-bottom:0}
+  .career-stack{width:auto}
+  .career-card{position:relative;flex:0 0 min(86vw,350px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:16px;padding:22px 20px;min-height:0;border-radius:20px;scroll-snap-align:start;will-change:auto}
+  .career-company h3{font:800 28px/1.1 Manrope,Arial,sans-serif;letter-spacing:-.055em;overflow-wrap:anywhere}
+  .career-company>span{font-size:12px;line-height:1.5;margin-top:8px}
+  .career-company .career-period{font-size:11px;line-height:1.6;margin-top:8px}
+  .career-content .career-lead{font:800 19px/1.2 Manrope,Arial,sans-serif;letter-spacing:-.035em;margin-bottom:12px}
+  .career-content>p{font-size:13px;line-height:1.65}
+  .career-documents{padding-top:14px;gap:8px}
+  .career-documents button{font-size:11px;min-height:44px;padding:9px 10px}
+  .career-documents button:disabled{font-size:10px}
+  .skills{padding:72px 18px 34px;min-height:0}
+  .skills-heading{text-align:left;margin-bottom:24px}
+  .skills-heading>p{font-size:13px;line-height:1.6;margin:12px 0 0;max-width:34ch}
+  .skills-panels{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+  .skill-group{height:auto;min-height:0;padding:16px 14px;gap:14px;border-radius:18px;align-content:start}
+  .skill-group:first-child{grid-column:1/-1}
+  .skill-group-copy h3{font-size:23px;line-height:1.1}
+  .skill-grid--core{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .skill-grid--core .skill-tile{flex-direction:row;justify-content:flex-start;gap:6px}
+  .skill-grid--core .skill-tile img{width:28px;height:28px;padding:5px;border-radius:8px}
+  .skill-grid--core .skill-tile figcaption{font-size:11px;text-align:left;overflow-wrap:anywhere}
+  .skill-grid--four{grid-template-columns:minmax(0,1fr);gap:10px}
+  .skill-grid--four .skill-tile{gap:7px;min-height:30px}
+  .skill-grid--four .skill-tile img{width:26px;height:26px;padding:4px;border-radius:7px}
+  .skill-grid--four figcaption{font-size:11px;overflow-wrap:anywhere}
+  .skill-grid--four figcaption span{display:none}
+  .skill-group:last-child .skill-grid{grid-template-columns:minmax(0,1fr);gap:7px}
+  .skill-tile.soft-skill{padding:7px 8px;min-height:28px}
+  .soft-skill h4{font-size:11px;overflow-wrap:anywhere}
+  .eclipse.letter-transition{height:170svh}
+  .letter-transition .eclipse-scene{padding:90px 18px 76px}
+  .letter-transition h2{font-size:clamp(38px,10vw,58px)}
+  .letter-transition .eclipse-scene p{font-size:13px;max-width:29ch}
+  #field-notes.field-notes{padding:88px 18px 60px}
+  .life-photo-heading{margin-bottom:26px}
+  .life-photo-heading h2{font-size:30px}
+  .life-photo-heading p{font-size:12px}
+  .life-photo-wall{column-gap:10px}
+  .life-photo-frame{margin-bottom:10px}
+  .life-quote-card{padding:16px}
+  .life-quote-card p{font-size:16px}
+  #contact .contact-stage{padding:92px 18px 24px;height:auto;min-height:100svh}
+  #contact .contact-art{height:560px}
+  #contact .contact-signature{top:32%;font-size:23vw}
+  #contact .contact-intro{padding-top:220px;min-height:0;display:flex;flex-direction:column;gap:16px}
+  #contact .contact-copy{max-width:100%}
+  #contact .contact-proof{font-size:29px;line-height:1.1}
+  #contact .contact-story{font-size:13px;line-height:1.65;margin-top:14px}
+  #contact .contact-availability{position:absolute;top:0;right:0}
+  #contact .availability-badge{font-size:11px;padding:10px 13px}
+  #contact .contact-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:24px}
+  #contact .contact-card{min-height:100px;padding:14px 12px;border-radius:17px;grid-column:auto}
+  #contact .contact-card-top{font-size:9px;margin-bottom:12px;gap:6px}
+  #contact .contact-card svg{width:16px;height:16px}
+  #contact .contact-card h3{font-size:22px}
+  #contact .contact-card--email{grid-column:1/-1;min-height:0}
+  #contact .contact-email{font-size:19px;line-height:1.35;letter-spacing:-.04em}
+  #contact .contact-card--phone h3{font-size:15px;white-space:normal}
+  #contact .contact-links{display:flex;gap:12px;margin-top:8px}
+  #contact .contact-links button{font-size:10px;padding:8px 14px;min-height:44px}
+  #contact .contact-links a{font-size:10px;min-height:44px;white-space:nowrap;justify-content:center}
+  #contact .contact-card--instagram p{font-size:10px}
+  #contact .contact-card--location{grid-column:auto;display:flex;min-height:100px;align-items:stretch}
+  #contact .contact-card--location .contact-card-top{margin-bottom:12px}
+  #contact .contact-card--location p{font-size:11px;margin-top:8px}
+  #contact footer{flex-direction:row;justify-content:space-between;gap:14px;margin-top:24px;padding-top:18px}
+  #contact footer>div{gap:16px;font-size:11px}
+  #contact footer>span{font-size:10px}
+  #contact footer>span.contact-credit{flex-basis:100%;font-size:9px;line-height:1.6}
+  .project-dialog{width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}
+  .dialog-main{padding-inline:16px}
+  .project-dialog h2{font-size:30px}
+  .dialog-intro,.dialog-detail p,.dialog-impact>p{font-size:14px;line-height:1.65}
+  .dialog-detail{gap:24px;padding-top:24px}
+  .dialog-links a{font-size:13px;min-height:44px}
+}
+@media(max-width:360px){
+  .hero-reference .hero-bio{font-size:14px}
+  .personal-intro .intro-portrait{height:190px}
+  .skill-grid--core .skill-tile{flex-direction:column;gap:5px}
+  .skill-grid--core .skill-tile figcaption{text-align:center;font-size:11px}
+  .project-card{--project-height:360px}
+}
+@media(max-width:700px) and (max-height:540px){
+  .hero-reference{height:calc(520px + 80svh)}
+  .hero-reference .hero-scene{height:520px;min-height:520px}
+  .letter-transition .eclipse-scene{padding-block:76px 58px}
+  .letter-transition h2{font-size:38px}
+  .letter-transition .eclipse-scene p{margin-top:14px;font-size:12px}
+  .life-quote-cue{bottom:20px;font-size:10px}
+}
+@media(max-width:700px) and (prefers-reduced-motion:reduce){.hero-reference{height:auto}.personal-intro{margin-top:0}}

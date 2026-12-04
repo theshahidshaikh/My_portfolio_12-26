@@ -77,7 +77,7 @@ export function mountLifePhotoWall(wall,photos,reduce){
   const section=wall.closest('#field-notes');
   let runway=0;
   function measure(){
-    runway=reduce?0:innerHeight*.75;
+    runway=reduce?0:innerHeight*(innerWidth<=700?.35:.75);
     section.style.setProperty('--life-zoom-runway',`${runway}px`);
   }
   if(!reduce){
