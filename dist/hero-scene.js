@@ -1,17 +1,18 @@
 import * as T from './vendor/three.module.js';
-import { createNameGeometry } from './hero-name.js';
+import { createNameGeometry } from './hero-name.js?v=contact-text-2';
 import { LensFlarePass, FluidPushPass } from './haoqi-study/reference-effects.js';
 import { createHeroStickers } from './hero-stickers.js';
 import { pendantScrollPose, swipeSpinVelocity, advanceSpinner } from './orbital-motion.js';
 import { createPendant, studioEnvironment } from './hero-pendant.js';
 
 // Reuses the verified reference rendering pipeline. Personal copy/artwork live separately.
-export async function mountSculpture(canvas,state){
+export async function mountSculpture(canvas,state,options={}){
+ const text=options.text||'Shahid';
  const [shaders,flareShaders,fontData,nameTypeface,textures]=await Promise.all([
   fetch(new URL('./haoqi-study/shaders.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('Glass shaders unavailable');return r.json()}),
   fetch(new URL('./haoqi-study/flare-shaders.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('Flare shaders unavailable');return r.json()}),
   fetch(new URL('./assets/monogram-font.json',import.meta.url)).then(r=>r.json()),
-  fetch(new URL('./assets/type/shahid-script.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('Name typeface unavailable');return r.json()}),
+  fetch(new URL(options.typeface||'./assets/type/shahid-script.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('Name typeface unavailable');return r.json()}),
   createHeroStickers(T)
  ]);
  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;
@@ -70,13 +71,13 @@ export async function mountSculpture(canvas,state){
   const fragment='uniform float uAlpha;\n'+shaders.glass.replace('vec4(color, 1.0)','vec4(color, uAlpha)');
   const mesh=new T.Mesh(geometry,new T.ShaderMaterial({vertexShader:shaders.vertex,fragmentShader:fragment,uniforms:Object.fromEntries(Object.entries(uniforms).map(([k,v])=>[k,{value:v}])),toneMapped:false,transparent:true}));mesh.layers.set(10);return mesh;
  }
- const signature=glass(createNameGeometry(nameTypeface));signature.position.set(-.1,0,2);signature.rotation.y=T.MathUtils.degToRad(240);scene.add(signature);
+ const signature=glass(createNameGeometry(nameTypeface,text));signature.position.set(-.1,0,2);signature.rotation.y=T.MathUtils.degToRad(240);scene.add(signature);
  const environment=studioEnvironment(renderer);
  const {pendant,ring,dollar}=createPendant(fontData,environment);
  const glassMeshes=[signature];scene.add(pendant);camera.layers.enable(10);
  const fillLight=new T.HemisphereLight('#ffffff','#85632c',1);fillLight.layers.enable(12);fillLight.layers.enable(10);scene.add(fillLight);
  const jewelryLight=new T.DirectionalLight('#fff5de',2);jewelryLight.layers.enable(12);jewelryLight.layers.enable(10);jewelryLight.position.set(-4,8,10);scene.add(jewelryLight);
- const spinControl=document.getElementById('pendantSpin');
+ const spinControl=options.spinControl||document.getElementById('pendantSpin');
  let previousPointer=null,pointerType='mouse',spinAngle=0,spinVelocity=0;
  spinControl.addEventListener('pointerenter',event=>{previousPointer={x:event.clientX,time:event.timeStamp};pointerType=event.pointerType});
  spinControl.addEventListener('pointermove',event=>{
@@ -107,15 +108,16 @@ export async function mountSculpture(canvas,state){
  }
  function burst(x=innerWidth*.72,y=innerHeight*.42){if(!state.hero||state.paused)return;raycaster.setFromCamera(new T.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),camera);if(raycaster.ray.intersectPlane(plane,hit))spawn(true,hit)}state.burst=burst;
  addEventListener('pointermove',()=>inside=true,{passive:true});document.addEventListener('pointerleave',()=>inside=false);
- document.querySelector('.hero-scene').addEventListener('click',e=>{if(e.target.closest('button,a')||small)return;burst(e.clientX,e.clientY)});
+ (options.sceneElement||document.querySelector('.hero-scene')).addEventListener('click',e=>{if(e.target.closest('button,a')||small)return;burst(e.clientX,e.clientY)});
  function resize(){renderWidth=state.renderWidth;renderHeight=state.renderHeight;small=renderWidth<1024;renderer.setSize(renderWidth,renderHeight,false);camera.aspect=renderWidth/renderHeight;camera.fov=T.MathUtils.radToDeg(2*Math.atan(Math.tan(T.MathUtils.degToRad(small?38:60)/2)/camera.aspect));camera.updateProjectionMatrix();res.set(Math.max(1,Math.floor(renderWidth*.3)),Math.max(1,Math.floor(renderHeight*.3)));read.setSize(res.x,res.y);write.setSize(res.x,res.y);renderer.getDrawingBufferSize(screenRes);refraction.setSize(Math.floor(screenRes.x*.5),Math.floor(screenRes.y*.5));baseTarget.setSize(screenRes.x,screenRes.y);composedTarget.setSize(screenRes.x,screenRes.y);flare.setSize(screenRes.x,screenRes.y);flare.flareMaterial.uniforms.uStreakScale.value=8*renderWidth/1920*(small?2:1);fluid.setSize(screenRes.x,screenRes.y);fluid.setDisplayMetrics(renderWidth,renderHeight,renderer.getPixelRatio());signature.scale.setScalar(small?19:22);glassMeshes.forEach(m=>m.material.uniforms.uLoop.value=small?2:3);pendant.position.set(small?6.6:11.3,small?-5.4:-4,-2);pendant.scale.setScalar(small?.58:.8)}
  function ease(x){let t=x;for(let i=0;i<8;i++){const a=((2.95*t-3.93)*t+1.98)*t-x,b=(8.85*t-7.86)*t+1.98;if(Math.abs(a)<1e-7||Math.abs(b)<1e-7)break;t=T.MathUtils.clamp(t-a/b,0,1)}return(3-2*t)*t*t}
  resize();spawn();
- canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();renderer.setAnimationLoop(null);canvas.parentElement.classList.remove('webgl-ready');document.body.classList.remove('hero-webgl');});
+ canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();renderer.setAnimationLoop(null);canvas.parentElement.classList.remove('webgl-ready');if(!options.sceneElement)document.body.classList.remove('hero-webgl');});
  renderer.setAnimationLoop(now=>{
   if(document.hidden||!state.hero){spinControl.hidden=true;last=now;return;}
   if(now-last<1000/32)return;const dt=Math.min((now-last)/1000||.016,.08);last=now;
   if(renderWidth!==state.renderWidth||renderHeight!==state.renderHeight)resize();
+  if(!state.started&&options.startWhen?.())state.started=true;
   if(!state.paused&&state.started)elapsed+=dt;time.value=elapsed;
   target.set(T.MathUtils.clamp(.5+state.pointerX*2,0,1),T.MathUtils.clamp(.5-state.pointerY*2,0,1));
   if(!state.paused){pos.lerp(small?new T.Vector2(.5,-.1):inside?target:new T.Vector2(.5,.5),inside?.1:.05);if(frame++%2===0){for(const pass of passes){pass.uniforms.tInput.value=read.texture;quad.material=pass;renderer.setRenderTarget(write);renderer.render(quadScene,quadCamera);[read,write]=[write,read]}output.uniforms.tInput.value=read.texture}}
@@ -124,12 +126,13 @@ export async function mountSculpture(canvas,state){
   const p=state.heroProgress,worldH=2*Math.tan(T.MathUtils.degToRad(camera.fov)/2)*22;
   const intro=state.introProgress||0;
   const transition=state.introFrame||{rings:0,heroOpacity:1,reveal:0};
-  signature.position.set(-.1,p*worldH*.08+intro*worldH*.12+(small?0:.12*Math.sin(elapsed*1.2)),2-intro*17);
-  signature.rotation.y=T.MathUtils.damp(signature.rotation.y,T.MathUtils.degToRad(4+p*18-intro*12),6,dt);
+  signature.position.set(-.1,p*worldH*.08+intro*worldH*.12+(options.signatureY||0)*worldH+(small?0:.12*Math.sin(elapsed*1.2)),2-intro*17);
+  if(!options.startWhen||state.started)signature.rotation.y=T.MathUtils.damp(signature.rotation.y,T.MathUtils.degToRad(4+p*18-intro*12),6,dt);
   signature.visible=transition.heroOpacity>.002;signature.material.uniforms.uAlpha.value=transition.heroOpacity;signature.scale.setScalar((small?19:22)*(1-intro*.3));
   canvas.dataset.introProgress=intro.toFixed(3);canvas.dataset.heroOpacity=transition.heroOpacity.toFixed(3);
+  if(options.startWhen)canvas.dataset.entranceStarted=String(state.started);
   const pendantPose=pendantScrollPose(p,worldH,small?(renderHeight<740?-3.6:-5.4):-4);
-  pendant.position.y=pendantPose.y;pendant.rotation.set(pendantPose.x,pendantPose.rotationY,pendantPose.rotationZ);pendant.visible=p<.98&&intro<.55;
+  pendant.position.y=pendantPose.y+(options.pendantLift||0)*worldH;pendant.rotation.set(pendantPose.x,pendantPose.rotationY,pendantPose.rotationZ);pendant.visible=p<.98&&intro<.55;
   if(!state.paused&&state.started){const spin=advanceSpinner(spinAngle,spinVelocity,dt);spinAngle=spin.angle;spinVelocity=spin.velocity}
   dollar.rotation.y=spinAngle;projectControl();
   canvas.dataset.spinVelocity=spinVelocity.toFixed(3);
@@ -145,7 +148,7 @@ export async function mountSculpture(canvas,state){
   whiteReveal.uniforms.uResolution.value.set(renderWidth,renderHeight);
   if(state.whiteReveal>0){quad.material=whiteReveal;renderer.render(quadScene,quadCamera);}
   renderer.autoClear=autoClear;canvas.dataset.whiteReveal=(state.whiteReveal||0).toFixed(3);
-  canvas.dataset.signature='Shahid';canvas.dataset.particleEffects='none';canvas.dataset.particleCount=String(stickers.filter(s=>s.mesh.visible).length);canvas.dataset.pendantMaterial='gold-diamond';state.impulse*=.94;
+  canvas.dataset.signature=text;canvas.dataset.particleEffects='none';canvas.dataset.particleCount=String(stickers.filter(s=>s.mesh.visible).length);canvas.dataset.pendantMaterial='gold-diamond';state.impulse*=.94;
  });
- document.body.classList.add('hero-webgl');return renderer;
+ if(!options.sceneElement)document.body.classList.add('hero-webgl');return renderer;
 }

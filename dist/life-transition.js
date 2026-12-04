@@ -2,8 +2,8 @@ export function mountLifeTransition(section,reduce){
   section.classList.add('letter-transition');
   const dust=document.createElement('div');dust.className='life-dust';dust.setAttribute('aria-hidden','true');
   dust.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${(i*37+13)%100}%;top:${(i*53+7)%100}%;--dust-size:${i%4?1.3:2.2}px;--dust-time:${14+i%7}s;--dust-delay:${-i*.9}s"></i>`).join('');
-  document.body.append(dust);
   const life=document.querySelector('#field-notes');
+  life.prepend(dust);
   if(reduce)return {measure(){},render(){document.body.classList.toggle('life-clear-header',section.getBoundingClientRect().top<=innerHeight*.1);return life.getBoundingClientRect().top<innerHeight*.6}};
   const scene=section.querySelector('.eclipse-scene');
   const copy=section.querySelector('.life-quote-copy');
@@ -61,6 +61,8 @@ export function mountLifeTransition(section,reduce){
   }
   function render(progress){
     document.body.classList.toggle('life-clear-header',section.getBoundingClientRect().top<=innerHeight*.1);
+    // Preserve the T timing while removing the gallery's pinned scroll runway.
+    progress*=.55;
     const focus=ease(clamp((progress-.08)/.24));
     const fill=ease(clamp((progress-.34)/.12));
     const scale=progress<.34?Math.exp(Math.log(focusScale)*focus):focusScale*Math.exp(Math.log(coverScale/focusScale)*fill);

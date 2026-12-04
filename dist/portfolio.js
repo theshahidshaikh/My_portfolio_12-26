@@ -1,7 +1,8 @@
 import { projects } from './projects.js';
 import { mountExperience } from './experience-motion.js?v=2';
-import { mountLifeTransition } from './life-transition.js?v=clear-header-9';
-import { mountLifePhotoWall } from './life-photo-wall.js?v=two-rows-5';
+import { mountLifeTransition } from './life-transition.js?v=life-atmosphere-11';
+import { mountLifePhotoWall } from './life-photo-wall.js?v=footer-exit-18';
+import { mountContactScene } from './contact-scene.js?v=contact-polish-4';
 import { mountChapterGlass } from './chapter-glass.js?v=experience-sweep-7';
 import { mountAtmosphere } from './atmosphere.js';
 import { mountIntroMotion } from './intro-motion.js?v=side-exit-8';
@@ -44,9 +45,8 @@ const projectVisual = project => (projectMedia[project.id] || mockup(project)).r
 
 $('#workTrack').innerHTML = projects.map(p => `<article class="project-card" aria-labelledby="project-card-${p.id}" data-project="${p.id}" style="--card-bg:${p.color}"><div class="project-caption"><h3 id="project-card-${p.id}">${p.title}</h3><p>${p.short}</p></div><div class="project-visual${projectMedia[p.id]?' project-visual--media':''}" aria-hidden="true">${projectVisual(p)}</div><button type="button" class="project-view" aria-haspopup="dialog" aria-label="View ${p.title}">View project</button></article>`).join('');
 
-// Add another [filename, accessible description, caption] here to extend the ribbon.
+// Gallery entries: [filename, accessible description, caption, optional video poster, width, height].
 const photos = [
-  ['team-collab.jpeg','Shahid collaborating with a teammate','IN GOOD COMPANY'],
   ['aiml-event.jpeg','Shahid and the AI/ML event team','THE PEOPLE BEHIND THE BUILD'],
   ['project-plaque.jpeg','Engineering project plaque on campus','FROM IDEA TO SUBMISSION'],
   ['techno-bharati-certificate.jpeg','Python Frontiers certificate from Techno Bharati','PYTHON FRONTIERS'],
@@ -56,10 +56,26 @@ const photos = [
   ['notes-and-code.jpeg','Engineering notes beside a laptop','BEFORE THE FIRST LINE'],
   ['workspace.jpeg','Shahid’s workspace','THE HOME BASE'],
   ['build-session.jpeg','A focused build session','ONE MORE GOOD IDEA'],
-  ['build-clip-02.mp4','A short workspace video','THE WORK IN MOTION'],
-  ['build-clip-03.mp4','A short team project video','MAKING IT REAL']
+  ['life-img_e0558.webp','A group of friends together outdoors','GOOD COMPANY'],
+  ['life-img_e0523.webp','Receiving a certificate at a college event','COLLEGE MOMENTS'],
+  ['life-img_1323.webp','Shahid outdoors beneath an evening sky','OUTSIDE THE ROUTINE'],
+  ['life-img_7687.webp','A presentation at a campus recruitment event','MOMENTS THAT MATTER'],
+  ['life-wehz8725.webp','A college group celebrating with an AI/ML banner','CELEBRATING TOGETHER'],
+  ['life-bdbd5397.webp','Shahid and a friend outdoors','IN GOOD COMPANY'],
+  ['life-img_6614.webp','Shahid outside a white building','ALONG THE WAY'],
+  ['life-img_0190.webp','Shahid in a white shirt on a rooftop','A MOMENT OFFLINE'],
+  ['life-img_2719.webp','Three friends together outside','TIME TOGETHER'],
+  ['life-img_2828.webp','A group portrait in warm sunlight','FAMILY MOMENTS'],
+  ['life-img_2681.webp','A group gathering outside a celebration','SHARED MEMORIES'],
+  ['life-img-6643.mp4','A short video from life off the screen','LIFE IN MOTION','life-img-6643-poster.jpg'],
+  ['life-moment-153802.mp4','A shared moment from life off the screen','LITTLE MOMENTS','life-moment-153802-poster.jpg',832,464],
+  ['life-moment-153516.mp4','A personal video from life along the way','ALONG THE WAY','life-moment-153516-poster.jpg',464,832],
+  ['life-moment-153520.mp4','A memory from life off the screen','MEMORIES IN MOTION','life-moment-153520-poster.jpg',464,832],
+  ['life-graduation-portrait.webp','Shahid holding a certificate outside the university building','A MILESTONE'],
+  ['life-graduation-celebration.webp','Shahid celebrating with a certificate on campus','WORTH THE EFFORT'],
+  ['life-graduation-campus.webp','Graduation certificates with the university campus and statue in the background','THE NEXT CHAPTER']
 ];
-const lifePhotos=mountLifePhotoWall($('#photoReel'),photos,reduce);
+const lifeGallery=mountLifePhotoWall($('#photoReel'),photos,reduce);
 
 const lenis = window.Lenis && !reduce ? new window.Lenis({duration:1.35,wheelMultiplier:.75,smoothWheel:true,syncTouch:false,anchors:{offset:24},prevent:node=>Boolean(node?.closest?.('[data-lenis-prevent]'))}) : null;
 if (gsap && ScrollTrigger) {
@@ -117,13 +133,14 @@ function renderJourney() {
   const next = Math.min(index+1,scenes.length-1);
   const eclipseProgress=clamp((y-eclipseTop)/eclipseTravel);
   const hasCrossed=lifeTransition.render(eclipseProgress);
-  lifePhotos.render();
-  root.style.setProperty('--bg',hasCrossed?'#555D50':'#fcfcfa');
-  root.style.setProperty('--fg',hasCrossed?'#F5FFFA':'#202024');
-  root.style.setProperty('--accent',hasCrossed?'#d5fa55':'#923127');
+  const lifeState=lifeGallery.render();
+  const olive=hasCrossed&&!lifeState.exiting;
+  root.style.setProperty('--bg',olive?'#555D50':'#fcfcfa');
+  root.style.setProperty('--fg',olive?'#F5FFFA':'#202024');
+  root.style.setProperty('--accent',olive?'#d5fa55':'#923127');
   document.body.classList.add('light-world');
   document.body.classList.toggle('past-eclipse',hasCrossed);
-  document.body.classList.toggle('olive-world',hasCrossed);
+  document.body.classList.toggle('olive-world',olive);
   const active = blend>.5?next:index;
   document.body.dataset.scene = scenes[active].id;
   $('#journeyLabel').textContent = labels[active];
@@ -199,11 +216,20 @@ Promise.all([document.fonts.ready,document.readyState==='complete'?Promise.resol
   const destination=document.getElementById(decodeURIComponent(incomingHash.slice(1)));
   if(!destination)return;
   measure();ScrollTrigger?.refresh();
-  const target=destination.getBoundingClientRect().top+scrollY-24;
+  const target=destination.getBoundingClientRect().top+scrollY+(destination.id==='contact'&&!reduce?innerHeight*.7:-24);
   if(lenis)lenis.scrollTo(target,{immediate:true,force:true});
   else scrollTo({top:Math.max(0,target),behavior:'instant'});
   renderJourney();
 }));
+document.addEventListener('click',event=>{
+  if(!event.target.closest('a[href="#contact"]'))return;
+  event.preventDefault();
+  event.stopPropagation();
+  const target=$('#contact').getBoundingClientRect().top+scrollY+(reduce?0:innerHeight*.7);
+  history.pushState(null,'','#contact');
+  if(lenis)lenis.scrollTo(target);
+  else scrollTo({top:target,behavior:reduce?'instant':'smooth'});
+});
 
 if (gsap && ScrollTrigger && !reduce) {
   const skillsEntry=gsap.timeline({scrollTrigger:{trigger:'#skills',start:'top 80%',once:true}});
@@ -285,12 +311,11 @@ addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.classList.conta
 menu.addEventListener('keydown',event=>{if(event.key!=='Tab')return;const links=[...menu.querySelectorAll('a')];if(!event.shiftKey&&document.activeElement===links.at(-1)){event.preventDefault();menuButton.focus();}else if(event.shiftKey&&document.activeElement===links[0]){event.preventDefault();menuButton.focus();}});
 menuButton.addEventListener('keydown',event=>{if(event.key==='Tab'&&menu.classList.contains('is-open')){event.preventDefault();menu.querySelector(event.shiftKey?'a:last-child':'a').focus();}});
 
+mountContactScene($('#contact'),reduce);
 $('#copyEmail').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText('shahidshaikhwork75@gmail.com');$('#copyEmail').textContent='EMAIL COPIED ✓';}
   catch{$('#copyEmail').textContent='shahidshaikhwork75@gmail.com';}
 });
-const gmailLink=document.createElement('a');
-gmailLink.className='email-web';gmailLink.href='https://mail.google.com/mail/?view=cm&fs=1&to=shahidshaikhwork75@gmail.com';gmailLink.target='_blank';gmailLink.rel='noopener noreferrer';gmailLink.textContent='Open Gmail';$('.contact-links').append(gmailLink);
 
 const cursor=$('#cursor');
 if(matchMedia('(pointer:fine)').matches&&!reduce){
@@ -309,5 +334,5 @@ function finishIntro(){
 }
 if(gsap&&!reduce){const counter={n:0};gsap.to(counter,{n:100,duration:1.6,ease:'power2.inOut',onUpdate:()=>{if(!$('#loadCount'))return;$('#loadCount').textContent=`${String(Math.round(counter.n)).padStart(2,'0')}%`;$('#loadPhase').textContent=counter.n<38?'Loading content':counter.n<80?'Preparing visuals':'Ready';}});gsap.to('.intro-bar',{scaleX:1,duration:1.6,ease:'power2.inOut'});setTimeout(finishIntro,1800);}else finishIntro();
 
-if(!reduce)import('./hero-scene.js?v=steady-fall-4').then(({mountSculpture})=>mountSculpture($('#sculpture'),sculptureState)).then(()=>stage.classList.add('webgl-ready')).catch(error=>{stage.classList.add('webgl-fallback');console.warn('Glass hero fallback:',error.message);});
+if(!reduce)import('./hero-scene.js?v=contact-polish-4').then(({mountSculpture})=>mountSculpture($('#sculpture'),sculptureState)).then(()=>stage.classList.add('webgl-ready')).catch(error=>{stage.classList.add('webgl-fallback');console.warn('Glass hero fallback:',error.message);});
 
