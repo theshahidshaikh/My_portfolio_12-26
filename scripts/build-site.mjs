@@ -17,6 +17,7 @@ const sourceText=html+'\n'+(await Promise.all(sources.map(file=>readFile(path.jo
 const assets=(await walk(root)).filter(file=>file.endsWith('.txt')||(/\.(pdf|png|jpe?g|webp|svg|mp4|json|woff2)$/.test(file)&&sourceText.includes(path.basename(file))));
 const replacements=new Map();let assetBytes=0;
 await mkdir(out,{recursive:true});
+for(const file of ['robots.txt','sitemap.xml'])await copyFile(path.join(root,file),path.join(out,file));
 for(const file of [...assets,...['gsap.min.js','ScrollTrigger.min.js','lenis.min.js'].map(name=>path.join(root,'vendor',name))]){
  const relative=path.relative(root,file).split(path.sep).join('/');
  if(relative.startsWith('assets/field-notes/')&&mediaManifest[path.basename(file)])continue;

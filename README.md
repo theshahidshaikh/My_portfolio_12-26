@@ -32,7 +32,13 @@ Optimized image variants and WOFF2 fonts are committed with the source, so Verce
 
 The loader reports completed preparation stages, not downloaded-byte percentages. It reveals the animated hero after its first rendered frame. A 15-second animation deadline and an independent entry-module watchdog keep the page usable on failed or slow connections. Below-the-fold gallery media loads near the viewport; videos loop while visible and pause off-screen or in a hidden tab. Reduced-motion visitors do not preload the 3D engine.
 
-## Source
+## Google Search indexing
+
+The production build publishes `/robots.txt` and `/sitemap.xml` at stable URLs. The homepage declares `https://shahidshaikh.in/` as its canonical URL and includes ProfilePage/Person structured data. `npm run verify` checks these in the generated output.
+
+After deploying, verify ownership of `shahidshaikh.in` in Google Search Console, submit `https://shahidshaikh.in/sitemap.xml`, and inspect `https://shahidshaikh.in/` using Test live URL and Request indexing. Domain verification requires access to the domain's DNS or the existing Search Console property. Check Page indexing, Security issues, and Manual actions for Google's actual status. These code changes do not guarantee indexing or ranking.
+
+## Source files
 
 - `dist/index.html`: page content
 - `dist/portfolio.js`: navigation, projects, and scroll coordination
