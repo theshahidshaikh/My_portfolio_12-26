@@ -314,6 +314,15 @@ $('#copyEmail').addEventListener('click',async()=>{
   catch{$('#copyEmail').textContent='shahidshaikhwork75@gmail.com';}
 });
 
+const resumeDialog=$('#resumeDialog');let resumeTrigger;
+document.querySelectorAll('[data-resume-preview]').forEach(link=>link.addEventListener('click',event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();resumeTrigger=link;
+  const frame=resumeDialog.querySelector('iframe');if(!frame.src)frame.src=frame.dataset.src;
+  resumeDialog.showModal();document.body.classList.add('modal-open');lenis?.stop();$('#closeResume').focus();
+}));
+$('#closeResume').addEventListener('click',()=>resumeDialog.close());
+resumeDialog.addEventListener('close',()=>{document.body.classList.remove('modal-open');lenis?.start();resumeTrigger?.focus({preventScroll:true});});
 const cursor=$('#cursor');
 if(matchMedia('(pointer:fine)').matches&&!reduce){
   addEventListener('pointermove',event=>{const px=event.clientX/innerWidth,py=event.clientY/innerHeight;cursor.style.opacity='1';cursor.style.left=`${event.clientX}px`;cursor.style.top=`${event.clientY}px`;root.style.setProperty('--wall-x',`${(px*100).toFixed(2)}%`);root.style.setProperty('--wall-y',`${(py*100).toFixed(2)}%`);root.style.setProperty('--ray-x',`${((px-.5)*300).toFixed(1)}px`);root.style.setProperty('--ray-y',`${((py-.5)*260).toFixed(1)}px`);root.style.setProperty('--ray-angle',`${(18+(px-.5)*16).toFixed(2)}deg`);root.style.setProperty('--intro-tilt-x',`${((px-.5)*2.8).toFixed(2)}deg`);root.style.setProperty('--intro-tilt-y',`${((.5-py)*2.1).toFixed(2)}deg`);root.style.setProperty('--intro-copy-tilt-x',`${((.5-px)*1.18).toFixed(2)}deg`);root.style.setProperty('--intro-copy-tilt-y',`${((py-.5)*.88).toFixed(2)}deg`);sculptureState.pointerX=(px-.5)*.5;sculptureState.pointerY=(py-.5)*.5;const image=$('#portraitImage');image.style.setProperty('--mouse-x',`${sculptureState.pointerX*20}px`);image.style.setProperty('--mouse-y',`${sculptureState.pointerY*12}px`);});
