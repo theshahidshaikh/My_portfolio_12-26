@@ -14,7 +14,7 @@ let html=await readFile(path.join(root,'index.html'),'utf8');
 const styles=[...html.matchAll(/<link rel="stylesheet" href="([^"?]+)(?:\?[^\"]*)?">/g)].map(match=>match[1]).filter(file=>!file.startsWith('http'));
 const sources=(await readdir(root)).filter(file=>/\.(js|css)$/.test(file));
 const sourceText=html+'\n'+(await Promise.all(sources.map(file=>readFile(path.join(root,file),'utf8')))).join('\n');
-const assets=(await walk(root)).filter(file=>file.endsWith('.txt')||(/\.(png|jpe?g|webp|svg|mp4|json|woff2)$/.test(file)&&sourceText.includes(path.basename(file))));
+const assets=(await walk(root)).filter(file=>file.endsWith('.txt')||(/\.(pdf|png|jpe?g|webp|svg|mp4|json|woff2)$/.test(file)&&sourceText.includes(path.basename(file))));
 const replacements=new Map();let assetBytes=0;
 await mkdir(out,{recursive:true});
 for(const file of [...assets,...['gsap.min.js','ScrollTrigger.min.js','lenis.min.js'].map(name=>path.join(root,'vendor',name))]){
